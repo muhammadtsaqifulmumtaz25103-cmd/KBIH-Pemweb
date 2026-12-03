@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daftar Keanggotaan | KBIHU Aisyiyah</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -18,7 +18,7 @@
       <a href="jadwal.html">Jadwal Kegiatan</a>
       <a href="kegiatan.html">Daftar Kegiatan</a>
       <a href="benefit.html">Benefit</a>
-      <span id="navAkun" style="display:flex; gap:4px;"></span>
+      <a href="daftar.html" class="nav-cta">Daftar</a>
     </nav>
   </div>
 </header>
@@ -55,12 +55,14 @@
         <div class="field-error" id="err-noHp"></div>
       </div>
 
-      <button type="submit" class="btn btn-solid btn-block">Daftar</button>
+      <div class="form-group">
+        <label for="jadwalPilihan">Jadwal manasik pilihan <span class="text-muted">(opsional)</span></label>
+        <select id="jadwalPilihan"><option value="">— Pilih nanti —</option></select>
+      </div>
+
+      <button type="submit" class="btn btn-solid btn-block">Kirim via WhatsApp</button>
     </form>
 
-    <p class="text-center text-muted" style="margin-top:16px;">
-      Sudah punya akun? <a href="login.html">Masuk di sini</a>
-    </p>
   </div>
 </main>
 
@@ -79,11 +81,33 @@
   </div>
 </footer>
 
-<script src="frontend-html/assets/js/config.js?v=3"></script>
-<script src="frontend-html/assets/js/data.js?v=3"></script>
-<script src="frontend-html/assets/js/ui.js?v=3"></script>
+<script src="frontend-html/assets/js/config.js?v=4"></script>
+<script src="frontend-html/assets/js/data.js?v=4"></script>
+<script src="frontend-html/assets/js/ui.js?v=4"></script>
 <script>
   const form = document.getElementById("formDaftar");
+  const jadwalSelect = document.getElementById("jadwalPilihan");
+
+  // Isi pilihan jadwal (yang belum lewat & belum penuh); pilih otomatis dari ?jadwal=
+  async function muatPilihanJadwal() {
+    const hariIni = new Date(new Date().toDateString());
+    const dipilih = new URLSearchParams(window.location.search).get("jadwal");
+    try {
+      const list = (await getJadwalList())
+        .filter((j) => new Date(j.tanggalMulai) >= hariIni && j.kuotaTerisi < j.kuota)
+        .sort((a, b) => new Date(a.tanggalMulai) - new Date(b.tanggalMulai));
+      list.forEach((j) => {
+        const opt = document.createElement("option");
+        opt.value = j.id;
+        opt.textContent = `${formatTanggal(j.tanggalMulai)} – ${formatTanggal(j.tanggalSelesai)} · ${j.lokasi}`;
+        if (j.id === dipilih) opt.selected = true;
+        jadwalSelect.appendChild(opt);
+      });
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  muatPilihanJadwal();
 
   function setFieldError(id, message) {
     const el = document.getElementById(`err-${id}`);
@@ -143,7 +167,8 @@
       `Nomor Porsi: ${nomorPorsi}`,
       `Nama: ${namaLengkap}`,
       `Email: ${email}`,
-      `Nomor HP: ${noHp}`
+      `Nomor HP: ${noHp}`,
+      `Jadwal pilihan: ${jadwalSelect.value ? jadwalSelect.selectedOptions[0].textContent : "belum memilih"}`,
     ].join("\n");
 
     window.location.href =

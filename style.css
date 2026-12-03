@@ -581,3 +581,13 @@ main.landing { max-width: 1180px; padding-top: 20px; }
   .lp-glass span { font-size: .72rem; }
   .lp-hero-intro { display: none; }
 }
+
+/* ---------- Tombol Daftar di navbar ---------- */
+nav.nav-links a.nav-cta { background: #fff; color: var(--primary); font-weight: 700; margin-left: 6px; }
+nav.nav-links a.nav-cta:hover, nav.nav-links a.nav-cta.active { background: var(--primary-light); }
+
+/* ---------- Halaman login admin ---------- */
+.admin-login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.admin-login .form-card { width: 100%; max-width: 400px; margin: 0; }
+.admin-login-brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; color: var(--primary); margin: 0 0 8px; }
+.admin-login-brand .logo-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--primary-light); display: inline-grid; place-items: center; }

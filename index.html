@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beranda | KBIHU Aisyiyah</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
       <a href="jadwal.html">Jadwal Kegiatan</a>
       <a href="kegiatan.html">Daftar Kegiatan</a>
       <a href="benefit.html">Benefit</a>
-      <span id="navAkun" style="display:flex; gap:4px;"></span>
+      <a href="daftar.html" class="nav-cta">Daftar</a>
     </nav>
   </div>
 </header>
@@ -175,15 +175,15 @@
   </div>
 </footer>
 
-<script src="frontend-html/assets/js/config.js?v=3"></script>
-<script src="frontend-html/assets/js/data.js?v=3"></script>
-<script src="frontend-html/assets/js/ui.js?v=3"></script>
+<script src="frontend-html/assets/js/config.js?v=4"></script>
+<script src="frontend-html/assets/js/data.js?v=4"></script>
+<script src="frontend-html/assets/js/ui.js?v=4"></script>
 <script>
   /* ---------- Langkah bergabung ---------- */
   const LANGKAH = [
-    { judul: "Daftar keanggotaan", teks: "Isi formulir pendaftaran dengan nomor porsi, nama, email, dan nomor HP. Data dikirim langsung ke admin melalui WhatsApp.", link: "daftar.html", tombol: "Isi formulir" },
-    { judul: "Verifikasi data", teks: "Admin memeriksa nomor porsi dan data Anda. Setelah diverifikasi, status keanggotaan menjadi Aktif dan Anda mendapat akun.", link: "login.html", tombol: "Masuk akun" },
-    { judul: "Pilih jadwal manasik", teks: "Masuk ke akun, pilih jadwal bimbingan yang sesuai, lalu daftar selagi kuota masih tersedia.", link: "jadwal.html", tombol: "Lihat jadwal" },
+    { judul: "Pilih jadwal manasik", teks: "Lihat jadwal bimbingan yang tersedia beserta sisa kuotanya, lalu pilih yang paling sesuai untuk Anda.", link: "jadwal.html", tombol: "Lihat jadwal" },
+    { judul: "Isi formulir", teks: "Isi nomor porsi, nama, email, nomor HP, dan jadwal pilihan. Formulir langsung terkirim ke admin melalui WhatsApp.", link: "daftar.html", tombol: "Isi formulir" },
+    { judul: "Konfirmasi admin", teks: "Admin menghubungi Anda melalui WhatsApp untuk memverifikasi data, menjelaskan biaya, dan mengonfirmasi jadwal.", link: "tentang.html", tombol: "Kontak kami" },
     { judul: "Ikuti bimbingan", teks: "Ikuti kelas teori dan praktik hingga selesai, dapatkan sertifikat, dan berangkat dengan pendampingan pembimbing.", link: "kegiatan.html", tombol: "Lihat materi" },
   ];
   const tabs = document.querySelector(".lp-step-tabs");

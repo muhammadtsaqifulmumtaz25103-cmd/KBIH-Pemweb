@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detail Kegiatan | KBIHU Aisyiyah</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -18,14 +18,13 @@
       <a href="jadwal.html">Jadwal Kegiatan</a>
       <a href="kegiatan.html">Daftar Kegiatan</a>
       <a href="benefit.html">Benefit</a>
-      <span id="navAkun" style="display:flex; gap:4px;"></span>
+      <a href="daftar.html" class="nav-cta">Daftar</a>
     </nav>
   </div>
 </header>
 
 <main>
   <p class="breadcrumb"><a href="kegiatan.html">&larr; Daftar Kegiatan</a></p>
-  <div id="alertBox" class="alert"></div>
   <div id="detailKegiatan"><div class="empty-state">Memuat detail kegiatan...</div></div>
 </main>
 
@@ -44,9 +43,9 @@
   </div>
 </footer>
 
-<script src="frontend-html/assets/js/config.js?v=3"></script>
-<script src="frontend-html/assets/js/data.js?v=3"></script>
-<script src="frontend-html/assets/js/ui.js?v=3"></script>
+<script src="frontend-html/assets/js/config.js?v=4"></script>
+<script src="frontend-html/assets/js/data.js?v=4"></script>
+<script src="frontend-html/assets/js/ui.js?v=4"></script>
 <script>
   const container = document.getElementById("detailKegiatan");
   const kegiatanId = new URLSearchParams(window.location.search).get("id");
@@ -55,17 +54,16 @@
   const daftar = (items, cls = "") =>
     items && items.length ? `<ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "";
 
-  function blokJadwal(jadwalTerkait, idJadwalSaya) {
+  function blokJadwal(jadwalTerkait) {
     if (jadwalTerkait.length === 0) {
       return `<p class="text-muted">Belum ada jadwal yang memuat kegiatan ini.</p>`;
     }
     const hariIni = new Date(new Date().toDateString());
     return jadwalTerkait.map((j) => {
       let tombol;
-      if (idJadwalSaya.includes(j.id)) tombol = `<span class="pill pill-aktif">Anda sudah terdaftar</span>`;
-      else if (new Date(j.tanggalMulai) < hariIni) tombol = `<span class="pill pill-penuh">Sudah berlangsung</span>`;
+      if (new Date(j.tanggalMulai) < hariIni) tombol = `<span class="pill pill-penuh">Sudah berlangsung</span>`;
       else if (j.kuotaTerisi >= j.kuota) tombol = `<button class="btn btn-sm btn-disabled" disabled>Kuota Penuh</button>`;
-      else tombol = `<button class="btn btn-sm btn-solid" data-daftar="${esc(j.id)}">Daftar</button>`;
+      else tombol = `<a class="btn btn-sm btn-solid" href="daftar.html?jadwal=${encodeURIComponent(j.id)}">Daftar</a>`;
       return `
         <div class="jadwal-mini">
           <div>
@@ -91,10 +89,10 @@
       return;
     }
 
-    let k, semuaJadwal, semuaKegiatan, pendaftaranSaya;
+    let k, semuaJadwal, semuaKegiatan;
     try {
-      [k, semuaJadwal, semuaKegiatan, pendaftaranSaya] = await Promise.all([
-        ambilKegiatan(kegiatanId), getJadwalList(), getKegiatanList(), getPendaftaranSaya(),
+      [k, semuaJadwal, semuaKegiatan] = await Promise.all([
+        ambilKegiatan(kegiatanId), getJadwalList(), getKegiatanList(),
       ]);
     } catch (e) {
       container.innerHTML = `<div class="empty-state">${esc(e.message)} <a href="kegiatan.html">Kembali ke daftar &rarr;</a></div>`;
@@ -103,7 +101,6 @@
 
     document.title = `${k.nama} | KBIHU Aisyiyah`;
     const jadwalTerkait = semuaJadwal.filter((j) => (j.kegiatanIds || []).includes(k.id));
-    const idJadwalSaya = pendaftaranSaya.map((p) => p.jadwalId);
     const lainnya = semuaKegiatan.filter((x) => x.kategori === k.kategori && x.id !== k.id).slice(0, 3);
 
     const info = [
@@ -129,7 +126,7 @@
 
           <section class="card">
             <h2 class="mt-0">Jadwal yang memuat kegiatan ini</h2>
-            ${blokJadwal(jadwalTerkait, idJadwalSaya)}
+            ${blokJadwal(jadwalTerkait)}
           </section>
         </div>
 
@@ -158,19 +155,6 @@
     `;
   }
 
-  // Tombol daftar jadwal
-  container.addEventListener("click", async (e) => {
-    const jadwalId = e.target.dataset.daftar;
-    if (!jadwalId) return;
-    hideAlert("alertBox");
-    try {
-      await daftarKeJadwal(jadwalId);
-      showAlert("alertBox", "Pendaftaran berhasil! Anda resmi terdaftar pada jadwal ini.", "success");
-      muatDetail();
-    } catch (err) {
-      showAlert("alertBox", err.message, "error");
-    }
-  });
 
   muatDetail();
 </script>

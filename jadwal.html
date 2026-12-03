@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jadwal Kegiatan | KBIHU Aisyiyah</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -18,7 +18,7 @@
       <a href="jadwal.html">Jadwal Kegiatan</a>
       <a href="kegiatan.html">Daftar Kegiatan</a>
       <a href="benefit.html">Benefit</a>
-      <span id="navAkun" style="display:flex; gap:4px;"></span>
+      <a href="daftar.html" class="nav-cta">Daftar</a>
     </nav>
   </div>
 </header>
@@ -47,9 +47,9 @@
   </div>
 </footer>
 
-<script src="frontend-html/assets/js/config.js?v=3"></script>
-<script src="frontend-html/assets/js/data.js?v=3"></script>
-<script src="frontend-html/assets/js/ui.js?v=3"></script>
+<script src="frontend-html/assets/js/config.js?v=4"></script>
+<script src="frontend-html/assets/js/data.js?v=4"></script>
+<script src="frontend-html/assets/js/ui.js?v=4"></script>
 <script>
   async function renderJadwal() {
     const container = document.getElementById("daftarJadwal");
@@ -57,18 +57,12 @@
 
     let jadwalList = [];
     let semuaKegiatan = [];
-    let pendaftaranSaya = [];
     try {
-      [jadwalList, semuaKegiatan, pendaftaranSaya] = await Promise.all([
-        getJadwalList(),
-        getKegiatanList(),
-        getPendaftaranSaya(),
-      ]);
+      [jadwalList, semuaKegiatan] = await Promise.all([getJadwalList(), getKegiatanList()]);
     } catch (e) {
       container.innerHTML = `<div class="empty-state">Gagal memuat data: ${e.message}</div>`;
       return;
     }
-    const idJadwalSaya = pendaftaranSaya.map((p) => p.jadwalId);
 
     if (jadwalList.length === 0) {
       container.innerHTML = `<div class="empty-state">Belum ada jadwal yang tersedia saat ini.</div>`;
@@ -79,19 +73,16 @@
       .map((j) => {
         const kegiatanTerkait = getKegiatanByIds(semuaKegiatan, j.kegiatanIds).map((k) => k.nama).join(", ");
         const penuh = j.kuotaTerisi >= j.kuota;
-        const sudahDaftar = idJadwalSaya.includes(j.id);
         const sudahLewat = new Date(j.tanggalMulai) < new Date(new Date().toDateString());
         const persen = Math.min(100, Math.round((j.kuotaTerisi / j.kuota) * 100));
 
         let tombol;
-        if (sudahDaftar) {
-          tombol = `<span class="pill pill-aktif">Anda sudah terdaftar</span>`;
-        } else if (sudahLewat) {
+        if (sudahLewat) {
           tombol = `<button class="btn btn-disabled" disabled>Pendaftaran Ditutup</button>`;
         } else if (penuh) {
           tombol = `<button class="btn btn-disabled" disabled>Kuota Penuh</button>`;
         } else {
-          tombol = `<button class="btn btn-solid" onclick="handleDaftar('${j.id}')">Daftar Sekarang</button>`;
+          tombol = `<a class="btn btn-solid" href="daftar.html?jadwal=${encodeURIComponent(j.id)}">Daftar Sekarang</a>`;
         }
 
         return `
@@ -110,16 +101,6 @@
       .join("");
   }
 
-  async function handleDaftar(jadwalId) {
-    hideAlert("alertBox");
-    try {
-      await daftarKeJadwal(jadwalId);
-      showAlert("alertBox", "Pendaftaran berhasil! Anda resmi terdaftar pada jadwal ini.", "success");
-      renderJadwal();
-    } catch (e) {
-      showAlert("alertBox", e.message, "error");
-    }
-  }
 
   renderJadwal();
 </script>

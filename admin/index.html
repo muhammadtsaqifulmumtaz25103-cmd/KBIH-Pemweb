@@ -4,21 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Panel Admin | KBIHU Aisyiyah</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
 
 <header class="site-header">
   <div class="navbar">
-    <a href="index.html" class="brand"><span class="logo-circle">🕋</span> KBIHU Aisyiyah</a>
+    <a href="index.html" class="brand"><span class="logo-circle">🕋</span> Admin KBIHU Aisyiyah</a>
     <button class="nav-toggle" id="navToggle">&#9776;</button>
     <nav class="nav-links" id="navLinks">
-      <a href="index.html">Beranda</a>
-      <a href="tentang.html">Tentang Balai</a>
-      <a href="jadwal.html">Jadwal Kegiatan</a>
-      <a href="kegiatan.html">Daftar Kegiatan</a>
-      <a href="benefit.html">Benefit</a>
-      <span id="navAkun" style="display:flex; gap:4px;"></span>
+      <a href="../index.html" target="_blank" rel="noopener">Lihat website ↗</a>
+      <a href="#" id="btnLogout">Keluar</a>
     </nav>
   </div>
 </header>
@@ -125,27 +121,23 @@
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <strong>KBIHU Aisyiyah</strong><br>
-      Jl. Melati No. 27, Kota Pekalongan<br>
-      WhatsApp: 0819-1501-7687
-    </div>
-    <div>
-      <a href="tentang.html">Tentang Kami</a> ·
-      <a href="jadwal.html">Jadwal</a> ·
-      <a href="daftar.html">Pendaftaran</a>
-    </div>
-  </div>
-</footer>
 
-<script src="frontend-html/assets/js/config.js?v=3"></script>
-<script src="frontend-html/assets/js/data.js?v=3"></script>
-<script src="frontend-html/assets/js/ui.js?v=3"></script>
+
+<script src="../frontend-html/assets/js/config.js?v=4"></script>
+<script src="../frontend-html/assets/js/data.js?v=4"></script>
+<script src="../frontend-html/assets/js/ui.js?v=4"></script>
 <script>
   const session = getSession();
-  if (!session || session.role !== "ADMIN") window.location.href = "login.html";
+  if (!session || session.role !== "ADMIN") window.location.replace("login.html");
+
+  document.getElementById("btnLogout").addEventListener("click", (e) => {
+    e.preventDefault();
+    logout();
+    window.location.href = "login.html";
+  });
+
+  // Gambar galeri dengan path relatif disimpan relatif ke root website
+  const urlGambar = (url) => (/^(https?:)?\/\//.test(url) ? url : `../${url}`);
 
   const $ = (id) => document.getElementById(id);
   let cacheKegiatan = [];
@@ -339,7 +331,7 @@
       ? `<p class="text-muted">Belum ada foto.</p>`
       : list.map((g) => `
         <figure class="galeri-item">
-          <img src="${esc(g.urlGambar)}" alt="${esc(g.keterangan || "Foto galeri")}" loading="lazy">
+          <img src="${esc(urlGambar(g.urlGambar))}" alt="${esc(g.keterangan || "Foto galeri")}" loading="lazy">
           <figcaption>${esc(g.keterangan || "")}</figcaption>
           <button class="btn btn-sm btn-danger" data-hapus-galeri="${esc(g.id)}">Hapus</button>
         </figure>`).join("");

@@ -502,34 +502,10 @@ function seedIfEmpty() {
 }
 
 /* =========================================================
-   MODUL 1: KEANGGOTAAN (register, login, session)
+   LOGIN ADMIN & SESI
    ========================================================= */
-async function daftarAnggota({ nik, namaLengkap, email, noHp, password }) {
-  if (await isApi()) {
-    return apiFetch("/auth/register", {
-      method: "POST",
-      body: JSON.stringify({ nik, namaLengkap, email, noHp, password }),
-    });
-  }
 
-  // ---- mode local ----
-  const anggotaList = dbGet(DB_KEYS.ANGGOTA, []);
-  if (anggotaList.some((a) => a.email === email)) {
-    throw new Error("Email sudah terdaftar. Silakan gunakan email lain atau masuk.");
-  }
-  if (anggotaList.some((a) => a.nik === nik)) {
-    throw new Error("Nomor porsi sudah terdaftar sebelumnya.");
-  }
-  const anggotaBaru = {
-    id: uid("ang"), nik, namaLengkap, email, noHp, password,
-    status: "Menunggu Verifikasi", tanggalDaftar: new Date().toISOString(),
-  };
-  anggotaList.push(anggotaBaru);
-  dbSet(DB_KEYS.ANGGOTA, anggotaList);
-  return anggotaBaru;
-}
-
-async function loginAnggota(email, password) {
+async function loginAdmin(email, password) {
   if (await isApi()) {
     const hasil = await apiFetch("/auth/login", {
       method: "POST",
@@ -543,6 +519,7 @@ async function loginAnggota(email, password) {
       role: hasil.profil.role,
       mode: "api",
     });
+    if (hasil.profil.role !== "ADMIN") { logout(); throw new Error("Akun ini bukan akun admin."); }
     return hasil.profil;
   }
 
@@ -550,6 +527,7 @@ async function loginAnggota(email, password) {
   const anggotaList = dbGet(DB_KEYS.ANGGOTA, []);
   const anggota = anggotaList.find((a) => a.email === email && a.password === password);
   if (!anggota) throw new Error("Email atau password salah.");
+  if (anggota.role !== "ADMIN") throw new Error("Akun ini bukan akun admin.");
   dbSet(DB_KEYS.SESSION, {
     id: anggota.id,
     nama: anggota.namaLengkap,
@@ -570,20 +548,6 @@ function getSession() {
 function logout() {
   localStorage.removeItem(DB_KEYS.SESSION);
   localStorage.removeItem(DB_KEYS.TOKEN);
-}
-
-// Detail lengkap anggota yang sedang login (dipakai di akun.html)
-async function getAnggotaSaya() {
-  const session = getSession();
-  if (!session) return null;
-
-  if (await isApi()) {
-    const data = await apiFetch("/anggota/me");
-    return adaptAnggotaFromApi(data);
-  }
-
-  // ---- mode local ----
-  return dbGet(DB_KEYS.ANGGOTA, []).find((a) => a.id === session.id) || null;
 }
 
 /* =========================================================
@@ -773,62 +737,6 @@ async function getProfil() {
     return adaptProfilFromApi(data);
   }
   return dbGet(DB_KEYS.PROFIL, {});
-}
-
-/* =========================================================
-   PENDAFTARAN KE JADWAL (mengikuti Sequence Diagram 6.3 pada blueprint)
-   ========================================================= */
-async function daftarKeJadwal(jadwalId) {
-  const session = getSession();
-  if (!session) throw new Error("Silakan masuk (login) terlebih dahulu sebelum mendaftar kegiatan.");
-
-  if (await isApi()) {
-    return apiFetch("/pendaftaran", { method: "POST", body: JSON.stringify({ jadwalId }) });
-  }
-
-  // ---- mode local: validasi manual (di mode api, ini sudah divalidasi backend) ----
-  const jadwalList = dbGet(DB_KEYS.JADWAL, []);
-  const jadwal = jadwalList.find((j) => j.id === jadwalId);
-  if (!jadwal) throw new Error("Jadwal tidak ditemukan.");
-  if (jadwal.kuotaTerisi >= jadwal.kuota) throw new Error("Mohon maaf, kuota jadwal ini sudah penuh.");
-
-  const pendaftaranList = dbGet(DB_KEYS.PENDAFTARAN, []);
-  const sudahDaftar = pendaftaranList.some((p) => p.anggotaId === session.id && p.jadwalId === jadwalId);
-  if (sudahDaftar) throw new Error("Anda sudah terdaftar pada jadwal ini.");
-
-  const pendaftaranBaru = {
-    id: uid("daf"), anggotaId: session.id, jadwalId,
-    status: "Terkonfirmasi", tanggalDaftar: new Date().toISOString(),
-  };
-  pendaftaranList.push(pendaftaranBaru);
-  dbSet(DB_KEYS.PENDAFTARAN, pendaftaranList);
-
-  jadwal.kuotaTerisi += 1;
-  dbSet(DB_KEYS.JADWAL, jadwalList);
-  return pendaftaranBaru;
-}
-
-async function getPendaftaranSaya() {
-  const session = getSession();
-  if (!session) return [];
-
-  if (await isApi()) {
-    const data = await apiFetch("/pendaftaran/saya");
-    return data.map((p) => ({
-      id: p.id,
-      jadwalId: p.jadwalId,
-      status: mapStatusPendaftaran(p.status),
-      tanggalDaftar: p.tanggalDaftar,
-      jadwal: adaptJadwalFromApi(p.jadwal),
-    }));
-  }
-
-  // ---- mode local ----
-  const semua = dbGet(DB_KEYS.PENDAFTARAN, []);
-  const jadwalList = dbGet(DB_KEYS.JADWAL, []);
-  return semua
-    .filter((p) => p.anggotaId === session.id)
-    .map((p) => ({ ...p, jadwal: jadwalList.find((j) => j.id === p.jadwalId) }));
 }
 
 /* Siapkan data lokal (cadangan saat backend tidak aktif) */

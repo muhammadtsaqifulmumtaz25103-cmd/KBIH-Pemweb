@@ -2,31 +2,6 @@
    ui.js — komponen UI yang dipakai di semua halaman
    ========================================================= */
 
-// Render bagian kanan navbar (Masuk/Daftar vs Nama anggota + Keluar)
-function renderNavAkun() {
-  const el = document.getElementById("navAkun");
-  if (!el) return;
-  const session = getSession();
-
-  if (session) {
-    el.innerHTML = `
-      <a href="akun.html">👤 ${session.nama.split(" ")[0]}</a>
-      ${session.role === "ADMIN" ? '<a href="admin.html">Admin</a>' : ""}
-      <a href="#" id="btnLogout">Keluar</a>
-    `;
-    document.getElementById("btnLogout").addEventListener("click", (e) => {
-      e.preventDefault();
-      logout();
-      window.location.href = "index.html";
-    });
-  } else {
-    el.innerHTML = `
-      <a href="login.html">Masuk</a>
-      <a href="daftar.html">Daftar</a>
-    `;
-  }
-}
-
 // Tandai menu aktif berdasarkan nama file saat ini
 function highlightActiveNav() {
   let current = window.location.pathname.split("/").pop() || "index.html";
@@ -80,7 +55,6 @@ function formatTanggal(iso) {
 }
 
 function initLayout() {
-  renderNavAkun();
   highlightActiveNav();
   initNavToggle();
 }
