@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detail Kegiatan | KBIHU Aisyiyah</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -44,9 +44,9 @@
   </div>
 </footer>
 
-<script src="frontend-html/assets/js/config.js"></script>
-<script src="frontend-html/assets/js/data.js"></script>
-<script src="frontend-html/assets/js/ui.js"></script>
+<script src="frontend-html/assets/js/config.js?v=3"></script>
+<script src="frontend-html/assets/js/data.js?v=3"></script>
+<script src="frontend-html/assets/js/ui.js?v=3"></script>
 <script>
   const container = document.getElementById("detailKegiatan");
   const kegiatanId = new URLSearchParams(window.location.search).get("id");
@@ -77,6 +77,14 @@
     }).join("");
   }
 
+  // Cadangan bila data.js versi lama masih tersimpan di cache browser
+  async function ambilKegiatan(id) {
+    if (typeof getKegiatanById === "function") return getKegiatanById(id);
+    const k = (await getKegiatanList()).find((x) => x.id === id);
+    if (!k) throw new Error("Kegiatan tidak ditemukan.");
+    return k;
+  }
+
   async function muatDetail() {
     if (!kegiatanId) {
       container.innerHTML = `<div class="empty-state">Kegiatan tidak dipilih. <a href="kegiatan.html">Lihat daftar kegiatan &rarr;</a></div>`;
@@ -86,7 +94,7 @@
     let k, semuaJadwal, semuaKegiatan, pendaftaranSaya;
     try {
       [k, semuaJadwal, semuaKegiatan, pendaftaranSaya] = await Promise.all([
-        getKegiatanById(kegiatanId), getJadwalList(), getKegiatanList(), getPendaftaranSaya(),
+        ambilKegiatan(kegiatanId), getJadwalList(), getKegiatanList(), getPendaftaranSaya(),
       ]);
     } catch (e) {
       container.innerHTML = `<div class="empty-state">${esc(e.message)} <a href="kegiatan.html">Kembali ke daftar &rarr;</a></div>`;
