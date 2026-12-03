@@ -30,7 +30,7 @@
 
   <!-- ============ HERO ============ -->
   <section class="lp-hero">
-    <img class="lp-hero-bg" src="frontend-html/assets/img/landing/hero.svg" alt="" aria-hidden="true">
+    <img class="lp-hero-bg" src="frontend-html/assets/img/landing/hero.jpg" alt="" aria-hidden="true">
     <div class="lp-hero-shade"></div>
     <p class="lp-wordmark" aria-hidden="true">AISYIYAH</p>
 
@@ -69,7 +69,7 @@
 
     <div class="lp-cards">
       <article class="lp-card lp-card-stat">
-        <img src="frontend-html/assets/img/landing/keunggulan-1.svg" alt="Kelas teori manasik">
+        <img src="frontend-html/assets/img/landing/keunggulan-1.jpg" alt="Kajian jemaah di masjid">
         <div>
           <strong class="lp-big">25+</strong>
           <span class="lp-caption">Pembimbing</span>
@@ -77,7 +77,7 @@
         </div>
       </article>
       <article class="lp-card lp-card-photo">
-        <img src="frontend-html/assets/img/landing/keunggulan-2.svg" alt="Praktik tawaf di miniatur Ka'bah">
+        <img src="frontend-html/assets/img/landing/keunggulan-2.jpg" alt="Jemaah di sekitar Ka'bah">
       </article>
       <article class="lp-card lp-card-stat lp-card-plain">
         <strong class="lp-big">100%</strong>
@@ -117,7 +117,7 @@
         </div>
       </div>
       <figure class="lp-feature-photo">
-        <img src="frontend-html/assets/img/landing/fasilitas.svg" alt="Area praktik manasik KBIHU Aisyiyah">
+        <img src="frontend-html/assets/img/landing/fasilitas.jpg" alt="Masjid Nabawi, Madinah">
         <figcaption>"Setiap jemaah berhak beribadah dengan tenang dan paham."</figcaption>
       </figure>
     </div>
@@ -131,7 +131,7 @@
     </div>
 
     <div class="lp-steps" id="lpSteps">
-      <img class="lp-step-img" id="lpStepImg" src="frontend-html/assets/img/landing/langkah-1.svg" alt="">
+      <img class="lp-step-img" id="lpStepImg" src="frontend-html/assets/img/landing/langkah-1.jpg" alt="">
       <div class="lp-step-card">
         <div class="lp-step-tabs" role="tablist" aria-label="Langkah bergabung"></div>
         <strong class="lp-step-num" id="lpStepNum">01</strong>
@@ -192,7 +192,7 @@
 
   function tampilLangkah(i) {
     const l = LANGKAH[i];
-    document.getElementById("lpStepImg").src = `frontend-html/assets/img/landing/langkah-${i + 1}.svg`;
+    document.getElementById("lpStepImg").src = `frontend-html/assets/img/landing/langkah-${i + 1}.jpg`;
     document.getElementById("lpStepImg").alt = l.judul;
     document.getElementById("lpStepNum").textContent = String(i + 1).padStart(2, "0");
     document.getElementById("lpStepTitle").textContent = l.judul;

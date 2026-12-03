@@ -194,6 +194,5 @@ npm test
 - File `.env` **tidak** disimpan di repository; gunakan `backend/.env.example` sebagai template.
 - Semua data (alamat, kontak, anggota) adalah **data dummy fiktif**.
 - Foto galeri bawaan adalah ilustrasi; admin dapat menambah foto asli lewat Panel Admin → Galeri.
-- Gambar beranda masih **ilustrasi sementara** di `frontend-html/assets/img/landing/`
-  (`hero`, `keunggulan-1/2`, `fasilitas`, `langkah-1..4`). Ganti dengan foto asli bernama sama
-  (mis. `hero.jpg`), lalu sesuaikan ekstensi di `index.html`.
+- Foto beranda ada di `frontend-html/assets/img/landing/` (`hero`, `keunggulan-1/2`, `fasilitas`,
+  `langkah-1..4`). Untuk mengganti, timpa file JPG dengan nama yang sama.
