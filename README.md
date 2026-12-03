@@ -49,6 +49,9 @@ Akun yang sama tersedia di mode lokal (browser) maupun di backend (setelah `npm 
 - Beranda, profil KBIHU (sejarah, visi-misi, kontak) dan **galeri foto** kegiatan
 - Daftar **jadwal pelatihan** lengkap dengan sisa kuota
 - Katalog **materi kegiatan** dengan filter kategori (Teori / Praktik / Ceramah)
+- **Halaman detail kegiatan**: penjelasan lengkap, tujuan pembelajaran, pokok materi, info pelaksanaan
+  (durasi, pemateri, tempat, perlengkapan), jadwal yang memuat kegiatan tersebut + tombol daftar,
+  dan rekomendasi kegiatan sejenis
 - Daftar **benefit** program
 - **Pendaftaran keanggotaan** — formulir tervalidasi (Nomor Porsi 10 digit, email, nomor HP)
   yang dikirim ke WhatsApp admin
@@ -84,7 +87,8 @@ Akun yang sama tersedia di mode lokal (browser) maupun di backend (setelah `npm 
 ```
 Project-KBIH/
 ├── index.html, tentang.html, jadwal.html, kegiatan.html,
-│   benefit.html, daftar.html, login.html, akun.html, admin.html   ← halaman website
+│   benefit.html, daftar.html, login.html, akun.html, admin.html,
+│   kegiatan-detail.html                                       ← halaman website
 ├── style.css                     ← seluruh tampilan
 ├── frontend-html/assets/
 │   ├── js/config.js              ← pengaturan mode data & alamat API

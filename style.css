@@ -400,3 +400,25 @@ td.aksi .btn + .btn { margin-left: 6px; }
 }
 .galeri-item figcaption { padding: 10px 12px; font-size: 0.9rem; color: var(--text-muted); }
 .galeri-item .btn { margin: 0 12px 12px; }
+
+/* ---------- Kartu kegiatan & halaman detail ---------- */
+a.kegiatan-card { display: flex; flex-direction: column; color: inherit; transition: transform .12s ease, box-shadow .12s ease; }
+a.kegiatan-card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 6px 18px rgba(15, 30, 118, 0.12); }
+.kegiatan-card .badge { align-self: flex-start; }
+.kegiatan-more { margin-top: auto; color: var(--primary); font-weight: 600; font-size: 0.9rem; }
+
+.breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; }
+.detail-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .detail-layout { grid-template-columns: 1fr; } }
+.detail-layout .card + .card { margin-top: 20px; }
+.detail-layout aside .card { position: sticky; top: 90px; }
+.info-list { list-style: none; padding: 0; margin: 0; }
+.info-list li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.info-list li:last-child { border-bottom: none; }
+.info-list .label { display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.check-list { padding-left: 0; list-style: none; }
+.check-list li { padding-left: 26px; position: relative; margin-bottom: 6px; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+.jadwal-mini { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.jadwal-mini:last-child { border-bottom: none; }
+.section-title { font-size: 1.2rem; margin: 32px 0 14px; }

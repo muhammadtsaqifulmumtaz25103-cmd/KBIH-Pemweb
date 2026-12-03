@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Kegiatan | KBIHU Aisyiyah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="navbar">
+    <a href="index.html" class="brand"><span class="logo-circle">🕋</span> KBIHU Aisyiyah</a>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Balai</a>
+      <a href="jadwal.html">Jadwal Kegiatan</a>
+      <a href="kegiatan.html">Daftar Kegiatan</a>
+      <a href="benefit.html">Benefit</a>
+      <span id="navAkun" style="display:flex; gap:4px;"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="breadcrumb"><a href="kegiatan.html">&larr; Daftar Kegiatan</a></p>
+  <div id="alertBox" class="alert"></div>
+  <div id="detailKegiatan"><div class="empty-state">Memuat detail kegiatan...</div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>KBIHU Aisyiyah</strong><br>
+      Jl. Melati No. 27, Kota Pekalongan<br>
+      WhatsApp: 0819-1501-7687
+    </div>
+    <div>
+      <a href="tentang.html">Tentang Kami</a> ·
+      <a href="jadwal.html">Jadwal</a> ·
+      <a href="daftar.html">Pendaftaran</a>
+    </div>
+  </div>
+</footer>
+
+<script src="frontend-html/assets/js/config.js"></script>
+<script src="frontend-html/assets/js/data.js"></script>
+<script src="frontend-html/assets/js/ui.js"></script>
+<script>
+  const container = document.getElementById("detailKegiatan");
+  const kegiatanId = new URLSearchParams(window.location.search).get("id");
+
+  // Daftar <li> dari array; kosong -> string kosong
+  const daftar = (items, cls = "") =>
+    items && items.length ? `<ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "";
+
+  function blokJadwal(jadwalTerkait, idJadwalSaya) {
+    if (jadwalTerkait.length === 0) {
+      return `<p class="text-muted">Belum ada jadwal yang memuat kegiatan ini.</p>`;
+    }
+    const hariIni = new Date(new Date().toDateString());
+    return jadwalTerkait.map((j) => {
+      let tombol;
+      if (idJadwalSaya.includes(j.id)) tombol = `<span class="pill pill-aktif">Anda sudah terdaftar</span>`;
+      else if (new Date(j.tanggalMulai) < hariIni) tombol = `<span class="pill pill-penuh">Sudah berlangsung</span>`;
+      else if (j.kuotaTerisi >= j.kuota) tombol = `<button class="btn btn-sm btn-disabled" disabled>Kuota Penuh</button>`;
+      else tombol = `<button class="btn btn-sm btn-solid" data-daftar="${esc(j.id)}">Daftar</button>`;
+      return `
+        <div class="jadwal-mini">
+          <div>
+            <strong>${esc(formatTanggal(j.tanggalMulai))} &ndash; ${esc(formatTanggal(j.tanggalSelesai))}</strong><br>
+            <span class="text-muted">📍 ${esc(j.lokasi)} · Kuota ${esc(j.kuotaTerisi)}/${esc(j.kuota)}</span>
+          </div>
+          <div>${tombol}</div>
+        </div>`;
+    }).join("");
+  }
+
+  async function muatDetail() {
+    if (!kegiatanId) {
+      container.innerHTML = `<div class="empty-state">Kegiatan tidak dipilih. <a href="kegiatan.html">Lihat daftar kegiatan &rarr;</a></div>`;
+      return;
+    }
+
+    let k, semuaJadwal, semuaKegiatan, pendaftaranSaya;
+    try {
+      [k, semuaJadwal, semuaKegiatan, pendaftaranSaya] = await Promise.all([
+        getKegiatanById(kegiatanId), getJadwalList(), getKegiatanList(), getPendaftaranSaya(),
+      ]);
+    } catch (e) {
+      container.innerHTML = `<div class="empty-state">${esc(e.message)} <a href="kegiatan.html">Kembali ke daftar &rarr;</a></div>`;
+      return;
+    }
+
+    document.title = `${k.nama} | KBIHU Aisyiyah`;
+    const jadwalTerkait = semuaJadwal.filter((j) => (j.kegiatanIds || []).includes(k.id));
+    const idJadwalSaya = pendaftaranSaya.map((p) => p.jadwalId);
+    const lainnya = semuaKegiatan.filter((x) => x.kategori === k.kategori && x.id !== k.id).slice(0, 3);
+
+    const info = [
+      ["Kategori", k.kategori],
+      ["Durasi", k.durasi],
+      ["Pemateri", k.pemateri],
+      ["Tempat", k.tempat],
+    ].filter(([, v]) => v);
+
+    container.innerHTML = `
+      <span class="badge">${esc(k.kategori)}</span>
+      <h1 class="page-title" style="margin-top:8px;">${esc(k.nama)}</h1>
+      <p class="page-subtitle">${esc(k.deskripsi)}</p>
+
+      <div class="detail-layout">
+        <div>
+          <section class="card">
+            <h2 class="mt-0">Tentang kegiatan ini</h2>
+            <p>${esc(k.deskripsiLengkap || k.deskripsi)}</p>
+            ${k.tujuan && k.tujuan.length ? `<h3>Tujuan pembelajaran</h3>${daftar(k.tujuan, "check-list")}` : ""}
+            ${k.materi && k.materi.length ? `<h3>Pokok materi</h3>${daftar(k.materi)}` : ""}
+          </section>
+
+          <section class="card">
+            <h2 class="mt-0">Jadwal yang memuat kegiatan ini</h2>
+            ${blokJadwal(jadwalTerkait, idJadwalSaya)}
+          </section>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h2 class="mt-0">Info pelaksanaan</h2>
+            <ul class="info-list">
+              ${info.map(([l, v]) => `<li><span class="label">${esc(l)}</span>${esc(v)}</li>`).join("")}
+            </ul>
+            ${k.perlengkapan && k.perlengkapan.length ? `<h3>Perlengkapan dibawa</h3>${daftar(k.perlengkapan, "check-list")}` : ""}
+          </div>
+        </aside>
+      </div>
+
+      ${lainnya.length ? `
+        <h2 class="section-title">Kegiatan ${esc(k.kategori)} lainnya</h2>
+        <div class="grid grid-3">
+          ${lainnya.map((x) => `
+            <a class="card card-link kegiatan-card" href="kegiatan-detail.html?id=${encodeURIComponent(x.id)}">
+              <span class="badge">${esc(x.kategori)}</span>
+              <h3 style="margin-top:0;">${esc(x.nama)}</h3>
+              <p class="text-muted">${esc(x.deskripsi)}</p>
+              <span class="kegiatan-more">Lihat detail &rarr;</span>
+            </a>`).join("")}
+        </div>` : ""}
+    `;
+  }
+
+  // Tombol daftar jadwal
+  container.addEventListener("click", async (e) => {
+    const jadwalId = e.target.dataset.daftar;
+    if (!jadwalId) return;
+    hideAlert("alertBox");
+    try {
+      await daftarKeJadwal(jadwalId);
+      showAlert("alertBox", "Pendaftaran berhasil! Anda resmi terdaftar pada jadwal ini.", "success");
+      muatDetail();
+    } catch (err) {
+      showAlert("alertBox", err.message, "error");
+    }
+  });
+
+  muatDetail();
+</script>
+</body>
+</html>

@@ -148,7 +148,246 @@ function adaptAnggotaFromApi(a) {
    Naikkan DATA_VERSION bila data dummy diubah agar browser
    memuat ulang data terbaru.
    ========================================================= */
-const DATA_VERSION = "dummy-v1";
+const DATA_VERSION = "dummy-v2";
+
+// Detail tambahan tiap kegiatan (ditampilkan di kegiatan-detail.html)
+const DETAIL_KEGIATAN = {
+  "Pengantar Fikih Haji": {
+    "deskripsiLengkap": "Kelas pembuka yang mengenalkan dasar-dasar fikih haji: pengertian, syarat wajib, rukun, wajib, dan sunnah haji beserta dalilnya dari Al-Qur'an dan hadis.",
+    "tujuan": [
+      "Memahami kedudukan ibadah haji dalam Islam",
+      "Membedakan rukun, wajib, dan sunnah haji",
+      "Mengenal jenis-jenis manasik haji"
+    ],
+    "materi": [
+      "Dasar hukum haji (QS. Ali Imran: 97)",
+      "Syarat wajib & syarat sah",
+      "Rukun dan wajib haji",
+      "Haji tamattu', ifrad, qiran"
+    ],
+    "durasi": "2 × 90 menit",
+    "pemateri": "Ust. H. Ahmad Mudzakir, Lc.",
+    "tempat": "Ruang kelas manasik",
+    "perlengkapan": [
+      "Buku manasik",
+      "Alat tulis"
+    ]
+  },
+  "Tata Cara Ihram & Miqat": {
+    "deskripsiLengkap": "Pembahasan rinci niat ihram, batas-batas miqat bagi jemaah Indonesia, larangan selama ihram, serta jenis dam beserta cara membayarnya.",
+    "tujuan": [
+      "Mengetahui miqat makani bagi jemaah Indonesia",
+      "Mampu berniat ihram dengan benar",
+      "Menghindari larangan ihram"
+    ],
+    "materi": [
+      "Miqat Yalamlam, Bir Ali, dan Jeddah",
+      "Sunnah sebelum ihram",
+      "Larangan ihram",
+      "Jenis dam dan fidyah"
+    ],
+    "durasi": "90 menit",
+    "pemateri": "Ustdz. Hj. Siti Mardliyah, M.Pd.I.",
+    "tempat": "Ruang kelas manasik",
+    "perlengkapan": [
+      "Buku manasik",
+      "Alat tulis",
+      "Kain ihram / mukena (untuk peragaan)"
+    ]
+  },
+  "Manasik Umrah Lengkap": {
+    "deskripsiLengkap": "Bimbingan urutan ibadah umrah dari miqat, tawaf, sa'i, hingga tahallul, dilengkapi tips ibadah umrah sunnah selama berada di Makkah.",
+    "tujuan": [
+      "Mampu melaksanakan umrah secara mandiri",
+      "Memahami perbedaan umrah wajib dan sunnah",
+      "Hafal urutan rukun umrah"
+    ],
+    "materi": [
+      "Rukun umrah",
+      "Urutan pelaksanaan",
+      "Tahallul",
+      "Adab di Masjidil Haram"
+    ],
+    "durasi": "90 menit",
+    "pemateri": "Ust. H. Ahmad Mudzakir, Lc.",
+    "tempat": "Ruang kelas manasik",
+    "perlengkapan": [
+      "Buku manasik",
+      "Alat tulis"
+    ]
+  },
+  "Praktik Tawaf": {
+    "deskripsiLengkap": "Praktik tawaf tujuh putaran di miniatur Ka'bah, dimulai dari garis Hajar Aswad, dengan koreksi langsung dari pembimbing terkait arah, hitungan putaran, dan doa.",
+    "tujuan": [
+      "Mampu memulai dan mengakhiri tawaf dengan benar",
+      "Melakukan idhtiba' dan raml bagi laki-laki",
+      "Menjaga hitungan tujuh putaran"
+    ],
+    "materi": [
+      "Isyarat ke Hajar Aswad",
+      "Idhtiba' & raml",
+      "Doa antara Rukun Yamani dan Hajar Aswad",
+      "Shalat sunnah tawaf"
+    ],
+    "durasi": "2 jam",
+    "pemateri": "Tim pembimbing praktik",
+    "tempat": "Miniatur Ka'bah",
+    "perlengkapan": [
+      "Pakaian ihram / mukena putih",
+      "Sandal",
+      "Botol minum"
+    ]
+  },
+  "Praktik Sa'i Shafa–Marwah": {
+    "deskripsiLengkap": "Simulasi sa'i tujuh kali perjalanan di area replika bukit Shafa dan Marwah, termasuk lari-lari kecil di antara pilar hijau bagi laki-laki.",
+    "tujuan": [
+      "Memahami hitungan sa'i yang benar",
+      "Mengetahui doa di Shafa dan Marwah",
+      "Menjaga stamina selama sa'i"
+    ],
+    "materi": [
+      "Memulai dari Shafa",
+      "Lari kecil di pilar hijau",
+      "Doa di bukit Shafa & Marwah"
+    ],
+    "durasi": "90 menit",
+    "pemateri": "Tim pembimbing praktik",
+    "tempat": "Area replika Shafa–Marwah",
+    "perlengkapan": [
+      "Pakaian ihram / mukena putih",
+      "Sandal",
+      "Botol minum"
+    ]
+  },
+  "Simulasi Wukuf di Arafah": {
+    "deskripsiLengkap": "Gladi wukuf di tenda simulasi: persiapan dari Mina, khutbah wukuf, shalat jama' qashar, serta dzikir dan doa hingga terbenam matahari.",
+    "tujuan": [
+      "Memahami wukuf sebagai puncak ibadah haji",
+      "Mampu mengisi waktu wukuf dengan ibadah",
+      "Mengenal kondisi tenda di Arafah"
+    ],
+    "materi": [
+      "Waktu wukuf",
+      "Khutbah & shalat jama' qashar",
+      "Doa dan dzikir wukuf",
+      "Perjalanan ke Muzdalifah"
+    ],
+    "durasi": "Setengah hari",
+    "pemateri": "Ust. H. Ahmad Mudzakir, Lc.",
+    "tempat": "Tenda simulasi Arafah",
+    "perlengkapan": [
+      "Pakaian ihram / mukena",
+      "Buku doa",
+      "Botol minum",
+      "Payung"
+    ]
+  },
+  "Praktik Mabit & Lempar Jumrah": {
+    "deskripsiLengkap": "Simulasi mabit di Muzdalifah dan Mina, mengumpulkan kerikil, serta melempar jumrah Ula, Wustha, dan Aqabah dengan memperhatikan keselamatan.",
+    "tujuan": [
+      "Memahami ketentuan mabit",
+      "Mampu melempar jumrah sesuai urutan",
+      "Mengetahui nafar awal & nafar tsani"
+    ],
+    "materi": [
+      "Mabit di Muzdalifah",
+      "Mabit di Mina",
+      "Urutan jumrah",
+      "Keselamatan di jamarat"
+    ],
+    "durasi": "2 jam",
+    "pemateri": "Tim pembimbing praktik",
+    "tempat": "Area simulasi jamarat",
+    "perlengkapan": [
+      "Pakaian olahraga",
+      "Topi",
+      "Kantong kerikil"
+    ]
+  },
+  "Ceramah Kesehatan Jemaah": {
+    "deskripsiLengkap": "Tenaga medis memberikan materi menjaga stamina, pola makan, dan pencegahan heatstroke, serta pengelolaan obat bagi jemaah lansia dan dengan penyakit bawaan.",
+    "tujuan": [
+      "Mengenali risiko kesehatan selama ibadah haji",
+      "Mampu menjaga hidrasi dan stamina",
+      "Mengetahui pertolongan pertama heatstroke"
+    ],
+    "materi": [
+      "Persiapan fisik",
+      "Pola makan & hidrasi",
+      "Heatstroke",
+      "Obat pribadi & kartu kesehatan"
+    ],
+    "durasi": "90 menit",
+    "pemateri": "dr. Rina Kusumawati (Puskesmas Haji)",
+    "tempat": "Aula",
+    "perlengkapan": [
+      "Kartu kesehatan jemaah",
+      "Daftar obat rutin"
+    ]
+  },
+  "Adab & Akhlak di Tanah Suci": {
+    "deskripsiLengkap": "Ceramah tentang menjaga niat, kesabaran, dan etika bergaul dengan jemaah dari berbagai negara agar ibadah tetap khusyuk dan mabrur.",
+    "tujuan": [
+      "Menjaga niat dan keikhlasan",
+      "Bersikap sabar di tengah keramaian",
+      "Menghormati budaya jemaah lain"
+    ],
+    "materi": [
+      "Larangan rafats, fusuq, dan jidal",
+      "Adab di masjid",
+      "Etika antre & berbagi ruang"
+    ],
+    "durasi": "60 menit",
+    "pemateri": "Ustdz. Hj. Siti Mardliyah, M.Pd.I.",
+    "tempat": "Aula",
+    "perlengkapan": [
+      "Buku manasik",
+      "Alat tulis"
+    ]
+  },
+  "Simulasi Keberangkatan & Imigrasi": {
+    "deskripsiLengkap": "Gladi alur keberangkatan dari asrama haji, pemeriksaan dokumen, penimbangan bagasi, boarding, hingga proses imigrasi di Jeddah atau Madinah.",
+    "tujuan": [
+      "Memahami alur embarkasi",
+      "Menyiapkan dokumen dan bagasi",
+      "Lancar saat proses imigrasi"
+    ],
+    "materi": [
+      "Dokumen wajib",
+      "Aturan bagasi",
+      "Alur imigrasi Arab Saudi"
+    ],
+    "durasi": "Setengah hari",
+    "pemateri": "Petugas KBIHU & mitra embarkasi",
+    "tempat": "Asrama Haji Embarkasi",
+    "perlengkapan": [
+      "Fotokopi paspor",
+      "Tas paspor",
+      "Koper kabin"
+    ]
+  },
+  "Ziarah Madinah & Arbain": {
+    "deskripsiLengkap": "Pengenalan sejarah dan tata tertib ziarah di Madinah: Masjid Nabawi, Raudhah, makam Baqi', Masjid Quba, serta penjelasan tentang shalat arbain.",
+    "tujuan": [
+      "Mengenal tempat-tempat bersejarah di Madinah",
+      "Memahami adab ziarah",
+      "Mengatur waktu ibadah selama di Madinah"
+    ],
+    "materi": [
+      "Masjid Nabawi & Raudhah",
+      "Makam Baqi'",
+      "Masjid Quba",
+      "Shalat arbain"
+    ],
+    "durasi": "60 menit",
+    "pemateri": "Ust. H. Ahmad Mudzakir, Lc.",
+    "tempat": "Aula",
+    "perlengkapan": [
+      "Buku manasik",
+      "Alat tulis"
+    ]
+  }
+};
 
 const DUMMY = {
   profil: {
@@ -180,7 +419,7 @@ const DUMMY = {
     { id: "keg-09", nama: "Adab & Akhlak di Tanah Suci", kategori: "Ceramah", deskripsi: "Etika bergaul dengan jemaah dari berbagai negara dan menjaga kesabaran." },
     { id: "keg-10", nama: "Simulasi Keberangkatan & Imigrasi", kategori: "Praktik", deskripsi: "Alur embarkasi, pemeriksaan dokumen, bagasi, hingga kedatangan di Jeddah/Madinah." },
     { id: "keg-11", nama: "Ziarah Madinah & Arbain", kategori: "Ceramah", deskripsi: "Sejarah Masjid Nabawi, Raudhah, makam Baqi', dan tata tertib ziarah." },
-  ],
+  ].map((k) => ({ ...k, ...(DETAIL_KEGIATAN[k.nama] || {}) })),
 
   jadwal: [
     { id: "jdw-01", tanggalMulai: "2026-09-12", tanggalSelesai: "2026-09-14", lokasi: "Aula Utama KBIHU Aisyiyah", kuota: 40, kuotaTerisi: 40, kegiatanIds: ["keg-01", "keg-02", "keg-08"], status: "Selesai" },
@@ -364,6 +603,16 @@ async function getKegiatanList() {
     return data.map(adaptKegiatanFromApi);
   }
   return dbGet(DB_KEYS.KEGIATAN, []);
+}
+
+// Detail satu kegiatan (dipakai di kegiatan-detail.html)
+async function getKegiatanById(id) {
+  if (await isApi()) {
+    return adaptKegiatanFromApi(await apiFetch(`/kegiatan/${encodeURIComponent(id)}`));
+  }
+  const k = dbGet(DB_KEYS.KEGIATAN, []).find((x) => x.id === id);
+  if (!k) throw new Error("Kegiatan tidak ditemukan.");
+  return k;
 }
 
 async function getKategoriList() {

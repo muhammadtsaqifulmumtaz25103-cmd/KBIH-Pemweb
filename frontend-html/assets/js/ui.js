@@ -29,7 +29,8 @@ function renderNavAkun() {
 
 // Tandai menu aktif berdasarkan nama file saat ini
 function highlightActiveNav() {
-  const current = window.location.pathname.split("/").pop() || "index.html";
+  let current = window.location.pathname.split("/").pop() || "index.html";
+  if (current === "kegiatan-detail.html") current = "kegiatan.html"; // halaman detail ikut menu Daftar Kegiatan
   document.querySelectorAll("nav.nav-links a").forEach((a) => {
     const href = a.getAttribute("href");
     if (href === current) a.classList.add("active");
