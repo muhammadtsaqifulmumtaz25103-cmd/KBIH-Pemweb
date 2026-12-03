@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Praktik Tawaf">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1e76"/><stop offset="1" stop-color="#3b5bdb"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <rect y="460" width="800" height="140" fill="#e8dcc0" opacity="0.9"/>
+  <rect x="320" y="250" width="160" height="200" fill="#111"/>
+  <rect x="320" y="290" width="160" height="22" fill="#c9a227"/>
+  <ellipse cx="400" cy="455" rx="300" ry="40" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 10" opacity="0.6"/>
+  <circle cx="140" cy="402" r="13" fill="#ffffff"/><path d="M124 450 L128 418 Q140 410 152 418 L156 450 Z" fill="#ffffff"/>
+  <circle cx="230" cy="382" r="13" fill="#ffffff"/><path d="M214 430 L218 398 Q230 390 242 398 L246 430 Z" fill="#ffffff"/>
+  <circle cx="570" cy="382" r="13" fill="#ffffff"/><path d="M554 430 L558 398 Q570 390 582 398 L586 430 Z" fill="#ffffff"/>
+  <circle cx="660" cy="402" r="13" fill="#ffffff"/><path d="M644 450 L648 418 Q660 410 672 418 L676 450 Z" fill="#ffffff"/>
+  <circle cx="400" cy="452" r="13" fill="#ffffff"/><path d="M384 500 L388 468 Q400 460 412 468 L416 500 Z" fill="#ffffff"/>
+
+  <text x="400" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#0f1e76" text-anchor="middle" font-weight="600">Praktik Tawaf</text>
+</svg>

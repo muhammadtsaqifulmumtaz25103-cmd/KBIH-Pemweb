@@ -422,3 +422,162 @@ a.kegiatan-card:hover { text-decoration: none; transform: translateY(-3px); box-
 .jadwal-mini { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .jadwal-mini:last-child { border-bottom: none; }
 .section-title { font-size: 1.2rem; margin: 32px 0 14px; }
+
+/* =========================================================
+   Landing page (Beranda)
+   ========================================================= */
+main.landing { max-width: 1180px; padding-top: 20px; }
+
+/* ---------- Hero ---------- */
+.lp-hero {
+  position: relative;
+  min-height: 640px;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 36px 32px;
+  box-shadow: var(--shadow);
+}
+.lp-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lp-hero-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,30,118,.35) 0%, rgba(15,30,118,0) 30%, rgba(10,20,80,.25) 50%, rgba(10,20,80,.88) 100%);
+}
+.lp-hero > *:not(.lp-hero-bg):not(.lp-hero-shade) { position: relative; }
+.lp-wordmark {
+  margin: 0;
+  font-size: clamp(3.5rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: .85;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: rgba(255,255,255,.92);
+}
+.lp-hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.lp-hero-text { max-width: 560px; }
+.lp-hero-intro { font-size: .9rem; max-width: 340px; opacity: .9; margin: 0 0 10px; }
+.lp-hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; margin: 0 0 18px; letter-spacing: -0.01em; }
+.lp-hero h1 span { color: #f3d58a; }
+.lp-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.lp-hero-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.lp-glass {
+  width: 190px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.lp-glass strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.lp-glass span { font-size: .8rem; opacity: .9; }
+
+/* ---------- Section umum ---------- */
+.lp-section { padding: 64px 0 8px; border-top: 1px solid var(--border); margin-top: 56px; }
+.lp-section:first-of-type { border-top: 0; }
+.lp-split { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start; }
+.lp-label {
+  margin: 6px 0 0;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding-left: 14px;
+  position: relative;
+}
+.lp-label::before {
+  content: ""; position: absolute; left: 0; top: .45em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--primary-dark);
+}
+.lp-statement { font-size: clamp(1.3rem, 2.6vw, 1.85rem); line-height: 1.3; margin: 0 0 14px; color: var(--text); }
+.lp-statement span { color: var(--text-muted); font-weight: 500; }
+.lp-statement-wide { max-width: 860px; margin-top: 14px; }
+.lp-lead { max-width: 560px; }
+.lp-pill { border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 20px; }
+.lp-arrow {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; color: var(--primary);
+}
+.lp-caption { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary-dark); }
+.lp-big { display: block; font-size: 2.2rem; line-height: 1; color: var(--primary); }
+
+/* ---------- Kartu keunggulan ---------- */
+.lp-cards { display: grid; grid-template-columns: 1.1fr 1.4fr 1fr; gap: 16px; margin-top: 36px; }
+.lp-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+.lp-card img { width: 100%; height: 100%; object-fit: cover; }
+.lp-card-stat { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 14px; align-items: start; }
+.lp-card-stat img { height: 150px; border-radius: 12px; }
+.lp-card-stat p { font-size: .85rem; margin: 10px 0 0; }
+.lp-card-plain { grid-template-columns: 1fr; padding: 22px; background: var(--primary-light); }
+.lp-card-photo { min-height: 180px; }
+
+/* ---------- Fasilitas ---------- */
+.lp-feature { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; margin-top: 36px; align-items: stretch; }
+.lp-feature-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lp-mini { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+.lp-mini h3 { margin: 10px 0 6px; font-size: .95rem; text-transform: uppercase; letter-spacing: .03em; }
+.lp-mini p { margin: 0; font-size: .85rem; }
+.lp-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--primary-light); font-size: 1.1rem; }
+.lp-feature-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; min-height: 360px; box-shadow: var(--shadow); }
+.lp-feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lp-feature-photo figcaption {
+  position: absolute; left: 18px; bottom: 18px; right: 18px; max-width: 340px;
+  color: #fff; font-size: .9rem; padding: 12px 14px; border-radius: 12px;
+  background: rgba(10,20,80,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+
+/* ---------- Langkah bergabung ---------- */
+.lp-steps-section { background: rgba(255,255,255,.6); border-radius: 24px; padding: 48px 28px 28px; border-top: 0; }
+.lp-steps { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-top: 28px; }
+.lp-step-img { width: 100%; height: 340px; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow); }
+.lp-step-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.lp-step-tabs { display: flex; gap: 6px; margin-bottom: 18px; }
+.lp-step-tabs button {
+  border: 1px solid var(--border); background: transparent; border-radius: 999px;
+  padding: 6px 12px; font-weight: 700; cursor: pointer; color: var(--text-muted);
+}
+.lp-step-tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.lp-step-num { font-size: 2.4rem; line-height: 1; color: var(--primary); }
+.lp-step-card h3 { margin: 6px 0 8px; text-transform: uppercase; letter-spacing: .03em; }
+.lp-step-card .lp-pill { margin-top: auto; align-self: flex-start; }
+
+/* ---------- Jadwal terdekat ---------- */
+.lp-jadwal { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+.lp-jadwal-item {
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+  color: var(--text); box-shadow: var(--shadow); transition: transform .12s ease;
+}
+.lp-jadwal-item:hover { text-decoration: none; transform: translateY(-3px); }
+.lp-jadwal-item strong { font-size: 1.15rem; }
+
+/* ---------- CTA ---------- */
+.lp-cta {
+  margin-top: 64px; text-align: center; color: #fff;
+  border-radius: 24px; padding: 48px 24px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  position: relative; overflow: hidden;
+}
+.lp-cta h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+.lp-cta p { max-width: 520px; margin: 0 auto 20px; opacity: .92; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .lp-split, .lp-cards, .lp-feature, .lp-steps { grid-template-columns: 1fr; }
+  .lp-hero { min-height: 560px; padding: 22px; }
+  .lp-feature-photo { min-height: 260px; }
+  .lp-step-img { height: 240px; }
+}
+@media (max-width: 520px) {
+  .lp-feature-cards { grid-template-columns: 1fr; }
+  .lp-hero-stats { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lp-glass { width: auto; padding: 12px; }
+  .lp-glass strong { font-size: .9rem; }
+  .lp-glass span { font-size: .72rem; }
+  .lp-hero-intro { display: none; }
+}

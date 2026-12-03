@@ -26,57 +26,137 @@
   </div>
 </header>
 
-<main>
-  <section class="hero" >
-    <h1>Persiapkan Ibadah Haji Anda Bersama Kami</h1>
-    <p>
-      KBIHU Aisyiyah membantu calon jemaah memahami rukun,
-      wajib, dan tata cara ibadah haji melalui pelatihan teori dan praktik langsung
-      sebelum keberangkatan ke Tanah Suci.
-    </p>
-    <div class="btn-group">
-      <a href="daftar.html" class="btn btn-primary">Daftar Keanggotaan</a>
-      <a href="jadwal.html" class="btn btn-outline">Lihat Jadwal Pelatihan</a>
+<main class="landing">
+
+  <!-- ============ HERO ============ -->
+  <section class="lp-hero">
+    <img class="lp-hero-bg" src="frontend-html/assets/img/landing/hero.svg" alt="" aria-hidden="true">
+    <div class="lp-hero-shade"></div>
+    <p class="lp-wordmark" aria-hidden="true">AISYIYAH</p>
+
+    <div class="lp-hero-bottom">
+      <div class="lp-hero-text">
+        <p class="lp-hero-intro">Bimbingan manasik haji &amp; umrah yang amanah dan berkemajuan, dari persiapan hingga kepulangan.</p>
+        <h1>MENUJU HAJI <span>MABRUR</span></h1>
+        <div class="lp-hero-actions">
+          <a href="daftar.html" class="btn btn-primary">Daftar Keanggotaan</a>
+          <a href="jadwal.html" class="btn btn-outline">Lihat Jadwal</a>
+        </div>
+      </div>
+      <div class="lp-hero-stats">
+        <div class="lp-glass">
+          <strong>20+ TAHUN</strong>
+          <span>Pengalaman membimbing calon jemaah sejak 2005</span>
+        </div>
+        <div class="lp-glass">
+          <strong>4.800+ JEMAAH</strong>
+          <span>Telah berangkat bersama pembimbing kami</span>
+        </div>
+      </div>
     </div>
   </section>
-  <div class="row">
-      <div class="col col-12">
-        <h2 class="mt-0">Jelajahi Layanan Kami</h2>
-        <p class="text-muted">Informasi lengkap seputar pelatihan manasik haji di KBIHU Aisyiyah.</p>
-      </div>
-  </div>
-  <div class="grid grid-2" style="margin-bottom: 32px;">
-    <div class="card card-link" onclick="window.location.href='jadwal.html'">
-      <span class="badge">Jadwal</span>
-      <h3>📅 Jadwal Kegiatan</h3>
-      <p class="text-muted">Cek tanggal pelaksanaan pelatihan terdekat beserta sisa kuota yang tersedia.</p>
-      <a href="jadwal.html">Lihat jadwal &rarr;</a>
-    </div>
-    <div class="card card-link" onclick="window.location.href='kegiatan.html'">
-      <span class="badge">Materi</span>
-      <h3>📖 Daftar Kegiatan</h3>
-      <p class="text-muted">Ketahui materi apa saja yang akan dipelajari selama masa pelatihan.</p>
-      <a href="kegiatan.html">Lihat kegiatan &rarr;</a>
-    </div>
-    <div class="card card-link" onclick="window.location.href='benefit.html'">
-      <span class="badge">Manfaat</span>
-      <h3>🎁 Benefit Program</h3>
-      <p class="text-muted">Manfaat yang akan Anda dapatkan setelah mengikuti pelatihan hingga selesai.</p>
-      <a href="benefit.html">Lihat benefit &rarr;</a>
-    </div>
-    <div class="card card-link" onclick="window.location.href='tentang.html'">
-      <span class="badge">Profil</span>
-      <h3>🏢 Tentang Balai</h3>
-      <p class="text-muted">Sejarah, visi-misi, serta lokasi dan kontak KBIHU Aisyiyah.</p>
-      <a href="tentang.html">Selengkapnya &rarr;</a>
-    </div>
-  </div>
 
-  <div class="card text-center">
-    <h3 class="mt-0">Belum menjadi anggota?</h3>
-    <p class="text-muted">Daftarkan diri Anda sebagai anggota untuk bisa mengikuti jadwal pelatihan.</p>
-    <a href="daftar.html" class="btn btn-solid">Mulai Pendaftaran</a>
-  </div>
+  <!-- ============ KEUNGGULAN ============ -->
+  <section class="lp-section">
+    <div class="lp-split">
+      <p class="lp-label">Keunggulan<br>KBIHU Aisyiyah</p>
+      <div>
+        <h2 class="lp-statement">Pilih KBIHU Aisyiyah untuk beribadah dengan tenang. <span>Kami mendampingi Anda dari kelas manasik hingga kembali ke tanah air.</span></h2>
+        <p class="text-muted lp-lead">Bimbingan teori dan praktik dirancang agar jemaah memahami setiap rukun, wajib, dan sunnah haji, sekaligus siap secara fisik dan mental.</p>
+        <a href="kegiatan.html" class="btn btn-solid lp-pill">Lihat materi <span class="lp-arrow">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="lp-cards">
+      <article class="lp-card lp-card-stat">
+        <img src="frontend-html/assets/img/landing/keunggulan-1.svg" alt="Kelas teori manasik">
+        <div>
+          <strong class="lp-big">25+</strong>
+          <span class="lp-caption">Pembimbing</span>
+          <p class="text-muted">Ustadz/ustadzah bersertifikat pembimbing manasik dari Kemenag.</p>
+        </div>
+      </article>
+      <article class="lp-card lp-card-photo">
+        <img src="frontend-html/assets/img/landing/keunggulan-2.svg" alt="Praktik tawaf di miniatur Ka'bah">
+      </article>
+      <article class="lp-card lp-card-stat lp-card-plain">
+        <strong class="lp-big">100%</strong>
+        <span class="lp-caption">Praktik langsung</span>
+        <p class="text-muted">Setiap materi dipraktikkan: tawaf, sa'i, wukuf, hingga lempar jumrah.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ FASILITAS ============ -->
+  <section class="lp-section">
+    <p class="lp-label">Fasilitas &amp; kualitas</p>
+    <h2 class="lp-statement lp-statement-wide">Simulasi seperti di Tanah Suci, dibimbing langsung oleh pembimbing berpengalaman — agar jemaah percaya diri sejak hari pertama.</h2>
+    <a href="tentang.html" class="btn btn-solid lp-pill">Tentang kami <span class="lp-arrow">&rarr;</span></a>
+
+    <div class="lp-feature">
+      <div class="lp-feature-cards">
+        <div class="lp-mini">
+          <span class="lp-icon">🕋</span>
+          <h3>Miniatur Ka'bah</h3>
+          <p class="text-muted">Area tawaf, replika Shafa–Marwah, tenda Arafah, dan area jumrah.</p>
+        </div>
+        <div class="lp-mini">
+          <span class="lp-icon">🎓</span>
+          <h3>Bersertifikat</h3>
+          <p class="text-muted">Materi sesuai tuntunan, sertifikat bagi peserta yang lulus.</p>
+        </div>
+        <div class="lp-mini">
+          <span class="lp-icon">🩺</span>
+          <h3>Cek kesehatan</h3>
+          <p class="text-muted">Konsultasi dengan tim medis mitra sebelum keberangkatan.</p>
+        </div>
+        <div class="lp-mini">
+          <span class="lp-icon">🤝</span>
+          <h3>Pendampingan</h3>
+          <p class="text-muted">Pembimbing ikut mendampingi selama di Makkah dan Madinah.</p>
+        </div>
+      </div>
+      <figure class="lp-feature-photo">
+        <img src="frontend-html/assets/img/landing/fasilitas.svg" alt="Area praktik manasik KBIHU Aisyiyah">
+        <figcaption>"Setiap jemaah berhak beribadah dengan tenang dan paham."</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ CARA BERGABUNG ============ -->
+  <section class="lp-section lp-steps-section">
+    <div class="lp-split">
+      <p class="lp-label">Cara bergabung<br>(langkah demi langkah)</p>
+      <h2 class="lp-statement">Empat langkah mudah dari pendaftaran hingga berangkat. <span>Setiap tahap didampingi tim kami.</span></h2>
+    </div>
+
+    <div class="lp-steps" id="lpSteps">
+      <img class="lp-step-img" id="lpStepImg" src="frontend-html/assets/img/landing/langkah-1.svg" alt="">
+      <div class="lp-step-card">
+        <div class="lp-step-tabs" role="tablist" aria-label="Langkah bergabung"></div>
+        <strong class="lp-step-num" id="lpStepNum">01</strong>
+        <h3 id="lpStepTitle"></h3>
+        <p class="text-muted" id="lpStepText"></p>
+        <a id="lpStepLink" class="btn btn-solid lp-pill" href="daftar.html">Mulai <span class="lp-arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JADWAL TERDEKAT ============ -->
+  <section class="lp-section">
+    <div class="lp-split">
+      <p class="lp-label">Jadwal terdekat</p>
+      <h2 class="lp-statement">Amankan kuota Anda pada jadwal manasik berikutnya.</h2>
+    </div>
+    <div class="lp-jadwal" id="lpJadwal"><div class="empty-state">Memuat jadwal...</div></div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="lp-cta">
+    <h2>Siap menjadi tamu Allah?</h2>
+    <p>Daftarkan diri Anda sebagai anggota KBIHU Aisyiyah dan ikuti bimbingan manasik bersama kami.</p>
+    <a href="daftar.html" class="btn btn-primary">Mulai Pendaftaran</a>
+  </section>
 
 </main>
 
@@ -98,5 +178,61 @@
 <script src="frontend-html/assets/js/config.js?v=3"></script>
 <script src="frontend-html/assets/js/data.js?v=3"></script>
 <script src="frontend-html/assets/js/ui.js?v=3"></script>
+<script>
+  /* ---------- Langkah bergabung ---------- */
+  const LANGKAH = [
+    { judul: "Daftar keanggotaan", teks: "Isi formulir pendaftaran dengan nomor porsi, nama, email, dan nomor HP. Data dikirim langsung ke admin melalui WhatsApp.", link: "daftar.html", tombol: "Isi formulir" },
+    { judul: "Verifikasi data", teks: "Admin memeriksa nomor porsi dan data Anda. Setelah diverifikasi, status keanggotaan menjadi Aktif dan Anda mendapat akun.", link: "login.html", tombol: "Masuk akun" },
+    { judul: "Pilih jadwal manasik", teks: "Masuk ke akun, pilih jadwal bimbingan yang sesuai, lalu daftar selagi kuota masih tersedia.", link: "jadwal.html", tombol: "Lihat jadwal" },
+    { judul: "Ikuti bimbingan", teks: "Ikuti kelas teori dan praktik hingga selesai, dapatkan sertifikat, dan berangkat dengan pendampingan pembimbing.", link: "kegiatan.html", tombol: "Lihat materi" },
+  ];
+  const tabs = document.querySelector(".lp-step-tabs");
+  tabs.innerHTML = LANGKAH.map((_, i) =>
+    `<button type="button" role="tab" data-step="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+
+  function tampilLangkah(i) {
+    const l = LANGKAH[i];
+    document.getElementById("lpStepImg").src = `frontend-html/assets/img/landing/langkah-${i + 1}.svg`;
+    document.getElementById("lpStepImg").alt = l.judul;
+    document.getElementById("lpStepNum").textContent = String(i + 1).padStart(2, "0");
+    document.getElementById("lpStepTitle").textContent = l.judul;
+    document.getElementById("lpStepText").textContent = l.teks;
+    const link = document.getElementById("lpStepLink");
+    link.href = l.link;
+    link.firstChild.textContent = l.tombol + " ";
+    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
+  }
+  tabs.addEventListener("click", (e) => {
+    if (e.target.dataset.step) tampilLangkah(Number(e.target.dataset.step));
+  });
+  tampilLangkah(0);
+
+  /* ---------- Jadwal terdekat ---------- */
+  async function muatJadwalTerdekat() {
+    const el = document.getElementById("lpJadwal");
+    try {
+      const hariIni = new Date(new Date().toDateString());
+      const list = (await getJadwalList())
+        .filter((j) => new Date(j.tanggalMulai) >= hariIni)
+        .sort((a, b) => new Date(a.tanggalMulai) - new Date(b.tanggalMulai))
+        .slice(0, 3);
+      el.innerHTML = list.length === 0
+        ? `<div class="empty-state">Belum ada jadwal mendatang.</div>`
+        : list.map((j) => {
+            const sisa = Math.max(0, j.kuota - j.kuotaTerisi);
+            return `
+              <a class="lp-jadwal-item" href="jadwal.html">
+                <span class="lp-caption">${sisa === 0 ? "Kuota penuh" : `Sisa ${esc(sisa)} kursi`}</span>
+                <strong>${esc(formatTanggal(j.tanggalMulai))}</strong>
+                <span class="text-muted">s.d. ${esc(formatTanggal(j.tanggalSelesai))}</span>
+                <span class="text-muted">📍 ${esc(j.lokasi)}</span>
+              </a>`;
+          }).join("");
+    } catch (e) {
+      el.innerHTML = `<div class="empty-state">Gagal memuat jadwal: ${esc(e.message)}</div>`;
+    }
+  }
+  muatJadwalTerdekat();
+</script>
 </body>
 </html>
