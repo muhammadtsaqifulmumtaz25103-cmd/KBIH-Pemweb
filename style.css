@@ -28,7 +28,13 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  /* Footer selalu menempel di bawah halaman meski konten pendek */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+body > main { flex: 1 0 auto; width: 100%; }
+body > header, body > footer { flex-shrink: 0; }
 /* ---------- Pola ornamen latar ---------- */
 body::before {
   content: "";
