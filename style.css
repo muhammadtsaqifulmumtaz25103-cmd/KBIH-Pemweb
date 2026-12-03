@@ -595,7 +595,8 @@ nav.nav-links a.nav-cta { background: #fff; color: var(--primary); font-weight: 
 nav.nav-links a.nav-cta:hover, nav.nav-links a.nav-cta.active { background: var(--primary-light); }
 
 /* ---------- Halaman login admin ---------- */
-.admin-login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.admin-login { display: grid; place-items: center; padding: 40px 24px; }
+.site-footer-admin { margin-top: 0; padding: 18px 20px; }
 .admin-login .form-card { width: 100%; max-width: 400px; margin: 0; }
 .admin-login-brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; color: var(--primary); margin: 0 0 8px; }
 .admin-login-brand .logo-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--primary-light); display: inline-grid; place-items: center; }
