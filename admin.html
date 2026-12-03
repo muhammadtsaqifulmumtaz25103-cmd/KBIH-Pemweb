@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin | KBIHU Aisyiyah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="navbar">
+    <a href="index.html" class="brand"><span class="logo-circle">🕋</span> KBIHU Aisyiyah</a>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Balai</a>
+      <a href="jadwal.html">Jadwal Kegiatan</a>
+      <a href="kegiatan.html">Daftar Kegiatan</a>
+      <a href="benefit.html">Benefit</a>
+      <span id="navAkun" style="display:flex; gap:4px;"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Panel Admin</h1>
+  <p class="page-subtitle">Kelola materi kegiatan, jadwal pelatihan, data anggota, dan galeri foto.</p>
+
+  <div id="alertBox" class="alert"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="kegiatan">Kegiatan</button>
+    <button class="tab-btn" data-tab="jadwal">Jadwal</button>
+    <button class="tab-btn" data-tab="anggota">Anggota</button>
+    <button class="tab-btn" data-tab="galeri">Galeri</button>
+  </div>
+
+  <!-- ===== TAB KEGIATAN ===== -->
+  <section class="tab-panel active" id="tab-kegiatan">
+    <div class="admin-layout">
+      <div class="card">
+        <h2 class="mt-0" id="judulFormKegiatan">Tambah kegiatan / materi</h2>
+        <form id="formKegiatan">
+          <input type="hidden" id="kegiatanId">
+          <div class="form-group"><label for="namaKegiatan">Nama kegiatan</label><input id="namaKegiatan" required maxlength="100"></div>
+          <div class="form-group"><label for="jenis">Jenis</label><select id="jenis" required></select></div>
+          <div class="form-group"><label for="deskripsi">Deskripsi</label><textarea id="deskripsi" rows="4" required maxlength="500"></textarea></div>
+          <div class="btn-row">
+            <button class="btn btn-solid" type="submit">Simpan</button>
+            <button class="btn btn-ghost" type="button" id="batalKegiatan" hidden>Batal</button>
+          </div>
+        </form>
+      </div>
+      <div class="card table-wrap">
+        <h2 class="mt-0">Daftar kegiatan</h2>
+        <table class="data-table">
+          <thead><tr><th>Nama</th><th>Jenis</th><th>Aksi</th></tr></thead>
+          <tbody id="tabelKegiatan"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB JADWAL ===== -->
+  <section class="tab-panel" id="tab-jadwal">
+    <div class="admin-layout">
+      <div class="card">
+        <h2 class="mt-0" id="judulFormJadwal">Tambah jadwal pelatihan</h2>
+        <form id="formJadwal">
+          <input type="hidden" id="jadwalId">
+          <div class="form-group"><label for="tanggalMulai">Tanggal mulai</label><input type="date" id="tanggalMulai" required></div>
+          <div class="form-group"><label for="tanggalSelesai">Tanggal selesai</label><input type="date" id="tanggalSelesai" required></div>
+          <div class="form-group"><label for="kuota">Kuota peserta</label><input type="number" id="kuota" min="1" required></div>
+          <div class="form-group"><label for="lokasi">Lokasi</label><input id="lokasi" required maxlength="150"></div>
+          <div class="form-group">
+            <label for="kegiatanIds">Materi kegiatan</label>
+            <select id="kegiatanIds" multiple size="5"></select>
+            <small class="text-muted">Tahan Ctrl / Cmd untuk memilih lebih dari satu.</small>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-solid" type="submit">Simpan</button>
+            <button class="btn btn-ghost" type="button" id="batalJadwal" hidden>Batal</button>
+          </div>
+        </form>
+      </div>
+      <div class="card table-wrap">
+        <h2 class="mt-0">Daftar jadwal</h2>
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Lokasi</th><th>Kuota</th><th>Aksi</th></tr></thead>
+          <tbody id="tabelJadwal"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB ANGGOTA ===== -->
+  <section class="tab-panel" id="tab-anggota">
+    <div class="card table-wrap">
+      <h2 class="mt-0">Data anggota</h2>
+      <p class="text-muted">Verifikasi calon anggota dengan mengubah status keanggotaannya.</p>
+      <table class="data-table">
+        <thead><tr><th>Nama</th><th>Email</th><th>No. HP</th><th>Terdaftar</th><th>Status</th></tr></thead>
+        <tbody id="tabelAnggota"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== TAB GALERI ===== -->
+  <section class="tab-panel" id="tab-galeri">
+    <div class="admin-layout">
+      <div class="card">
+        <h2 class="mt-0">Tambah foto</h2>
+        <form id="formGaleri">
+          <div class="form-group"><label for="urlGambar">URL gambar</label><input type="url" id="urlGambar" required placeholder="https://..."></div>
+          <div class="form-group"><label for="keterangan">Keterangan</label><input id="keterangan" maxlength="200" placeholder="Contoh: Praktik tawaf"></div>
+          <button class="btn btn-solid" type="submit">Tambah foto</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2 class="mt-0">Foto galeri</h2>
+        <div class="galeri-grid" id="adminGaleri"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>KBIHU Aisyiyah</strong><br>
+      Jl. Melati No. 27, Kota Pekalongan<br>
+      WhatsApp: 0819-1501-7687
+    </div>
+    <div>
+      <a href="tentang.html">Tentang Kami</a> ·
+      <a href="jadwal.html">Jadwal</a> ·
+      <a href="daftar.html">Pendaftaran</a>
+    </div>
+  </div>
+</footer>
+
+<script src="frontend-html/assets/js/config.js"></script>
+<script src="frontend-html/assets/js/data.js"></script>
+<script src="frontend-html/assets/js/ui.js"></script>
+<script>
+  const session = getSession();
+  if (!session || session.role !== "ADMIN") window.location.href = "login.html";
+
+  const $ = (id) => document.getElementById(id);
+  let cacheKegiatan = [];
+  let cacheJadwal = [];
+  let cacheKategori = [];
+
+  // Jalankan aksi async + tampilkan pesan sukses/gagal
+  async function jalankan(aksi, pesanSukses) {
+    hideAlert("alertBox");
+    try {
+      await aksi();
+      if (pesanSukses) showAlert("alertBox", pesanSukses, "success");
+    } catch (err) {
+      showAlert("alertBox", err.message, "error");
+    }
+  }
+
+  /* ================= KEGIATAN ================= */
+  async function muatKegiatan() {
+    [cacheKategori, cacheKegiatan] = await Promise.all([getKategoriList(), getKegiatanList()]);
+    $("jenis").innerHTML = cacheKategori
+      .map((k) => `<option value="${esc(k.namaKategori)}">${esc(k.namaKategori)}</option>`).join("");
+    $("kegiatanIds").innerHTML = cacheKegiatan
+      .map((k) => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join("");
+    $("tabelKegiatan").innerHTML = cacheKegiatan.length === 0
+      ? `<tr><td colspan="3" class="text-muted">Belum ada kegiatan.</td></tr>`
+      : cacheKegiatan.map((k) => `
+        <tr>
+          <td>${esc(k.nama)}</td>
+          <td>${esc(k.kategori)}</td>
+          <td class="aksi">
+            <button class="btn btn-sm btn-ghost" data-edit-kegiatan="${esc(k.id)}">Ubah</button>
+            <button class="btn btn-sm btn-danger" data-hapus-kegiatan="${esc(k.id)}">Hapus</button>
+          </td>
+        </tr>`).join("");
+  }
+
+  function resetFormKegiatan() {
+    $("formKegiatan").reset();
+    $("kegiatanId").value = "";
+    $("judulFormKegiatan").textContent = "Tambah kegiatan / materi";
+    $("batalKegiatan").hidden = true;
+  }
+
+  $("formKegiatan").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = $("kegiatanId").value;
+    const jenis = $("jenis").value;
+    const kategori = cacheKategori.find((k) => k.namaKategori === jenis);
+    const data = {
+      kategoriId: kategori ? kategori.id : jenis,
+      namaKegiatan: $("namaKegiatan").value.trim(),
+      deskripsi: $("deskripsi").value.trim(),
+      jenis,
+    };
+    jalankan(async () => {
+      if (id) await ubahKegiatan(id, data); else await tambahKegiatan(data);
+      resetFormKegiatan();
+      await Promise.all([muatKegiatan(), muatJadwal()]);
+    }, id ? "Kegiatan berhasil diubah." : "Kegiatan berhasil ditambahkan.");
+  });
+  $("batalKegiatan").addEventListener("click", resetFormKegiatan);
+
+  $("tabelKegiatan").addEventListener("click", (e) => {
+    const editId = e.target.dataset.editKegiatan;
+    const hapusId = e.target.dataset.hapusKegiatan;
+    if (editId) {
+      const k = cacheKegiatan.find((x) => x.id === editId);
+      $("kegiatanId").value = k.id;
+      $("namaKegiatan").value = k.nama;
+      $("jenis").value = k.kategori;
+      $("deskripsi").value = k.deskripsi;
+      $("judulFormKegiatan").textContent = "Ubah kegiatan";
+      $("batalKegiatan").hidden = false;
+      $("namaKegiatan").focus();
+    }
+    if (hapusId && confirm("Hapus kegiatan ini?")) {
+      jalankan(async () => {
+        await hapusKegiatan(hapusId);
+        await Promise.all([muatKegiatan(), muatJadwal()]);
+      }, "Kegiatan berhasil dihapus.");
+    }
+  });
+
+  /* ================= JADWAL ================= */
+  async function muatJadwal() {
+    cacheJadwal = await getJadwalList();
+    $("tabelJadwal").innerHTML = cacheJadwal.length === 0
+      ? `<tr><td colspan="4" class="text-muted">Belum ada jadwal.</td></tr>`
+      : cacheJadwal.map((j) => `
+        <tr>
+          <td>${esc(formatTanggal(j.tanggalMulai))} &ndash; ${esc(formatTanggal(j.tanggalSelesai))}</td>
+          <td>${esc(j.lokasi)}</td>
+          <td>${esc(j.kuotaTerisi)} / ${esc(j.kuota)}</td>
+          <td class="aksi">
+            <button class="btn btn-sm btn-ghost" data-edit-jadwal="${esc(j.id)}">Ubah</button>
+            <button class="btn btn-sm btn-danger" data-hapus-jadwal="${esc(j.id)}">Hapus</button>
+          </td>
+        </tr>`).join("");
+  }
+
+  function resetFormJadwal() {
+    $("formJadwal").reset();
+    $("jadwalId").value = "";
+    $("judulFormJadwal").textContent = "Tambah jadwal pelatihan";
+    $("batalJadwal").hidden = true;
+  }
+
+  $("formJadwal").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = $("jadwalId").value;
+    const data = {
+      tanggalMulai: $("tanggalMulai").value,
+      tanggalSelesai: $("tanggalSelesai").value,
+      kuota: Number($("kuota").value),
+      lokasi: $("lokasi").value.trim(),
+      kegiatanIds: [...$("kegiatanIds").selectedOptions].map((o) => o.value),
+    };
+    jalankan(async () => {
+      if (id) await ubahJadwal(id, data); else await tambahJadwal(data);
+      resetFormJadwal();
+      await muatJadwal();
+    }, id ? "Jadwal berhasil diubah." : "Jadwal berhasil ditambahkan.");
+  });
+  $("batalJadwal").addEventListener("click", resetFormJadwal);
+
+  $("tabelJadwal").addEventListener("click", (e) => {
+    const editId = e.target.dataset.editJadwal;
+    const hapusId = e.target.dataset.hapusJadwal;
+    if (editId) {
+      const j = cacheJadwal.find((x) => x.id === editId);
+      $("jadwalId").value = j.id;
+      $("tanggalMulai").value = toInputDate(j.tanggalMulai);
+      $("tanggalSelesai").value = toInputDate(j.tanggalSelesai);
+      $("kuota").value = j.kuota;
+      $("lokasi").value = j.lokasi;
+      [...$("kegiatanIds").options].forEach((o) => { o.selected = (j.kegiatanIds || []).includes(o.value); });
+      $("judulFormJadwal").textContent = "Ubah jadwal";
+      $("batalJadwal").hidden = false;
+      $("tanggalMulai").focus();
+    }
+    if (hapusId && confirm("Hapus jadwal ini?")) {
+      jalankan(async () => {
+        await hapusJadwal(hapusId);
+        await muatJadwal();
+      }, "Jadwal berhasil dihapus.");
+    }
+  });
+
+  /* ================= ANGGOTA ================= */
+  const LABEL_STATUS = {
+    MENUNGGU_VERIFIKASI: "Menunggu Verifikasi",
+    AKTIF: "Aktif",
+    DITOLAK: "Ditolak",
+    NONAKTIF: "Nonaktif",
+  };
+
+  async function muatAnggota() {
+    const list = await getAnggotaList();
+    $("tabelAnggota").innerHTML = list.length === 0
+      ? `<tr><td colspan="5" class="text-muted">Belum ada anggota.</td></tr>`
+      : list.map((a) => `
+        <tr>
+          <td>${esc(a.namaLengkap)}${a.role === "ADMIN" ? ' <span class="pill pill-penuh">Admin</span>' : ""}</td>
+          <td>${esc(a.email)}</td>
+          <td>${esc(a.noHp)}</td>
+          <td>${esc(formatTanggal(a.tanggalDaftar))}</td>
+          <td>
+            <select data-status-anggota="${esc(a.id)}" aria-label="Status ${esc(a.namaLengkap)}">
+              ${STATUS_ANGGOTA.map((s) =>
+                `<option value="${s}" ${LABEL_STATUS[s] === a.status ? "selected" : ""}>${LABEL_STATUS[s]}</option>`
+              ).join("")}
+            </select>
+          </td>
+        </tr>`).join("");
+  }
+
+  $("tabelAnggota").addEventListener("change", (e) => {
+    const id = e.target.dataset.statusAnggota;
+    if (!id) return;
+    jalankan(async () => {
+      await ubahStatusAnggota(id, e.target.value);
+      await muatAnggota();
+    }, "Status anggota berhasil diperbarui.");
+  });
+
+  /* ================= GALERI ================= */
+  async function muatGaleri() {
+    const list = await getGaleri();
+    $("adminGaleri").innerHTML = list.length === 0
+      ? `<p class="text-muted">Belum ada foto.</p>`
+      : list.map((g) => `
+        <figure class="galeri-item">
+          <img src="${esc(g.urlGambar)}" alt="${esc(g.keterangan || "Foto galeri")}" loading="lazy">
+          <figcaption>${esc(g.keterangan || "")}</figcaption>
+          <button class="btn btn-sm btn-danger" data-hapus-galeri="${esc(g.id)}">Hapus</button>
+        </figure>`).join("");
+  }
+
+  $("formGaleri").addEventListener("submit", (e) => {
+    e.preventDefault();
+    jalankan(async () => {
+      await tambahGaleri({ urlGambar: $("urlGambar").value.trim(), keterangan: $("keterangan").value.trim() });
+      e.target.reset();
+      await muatGaleri();
+    }, "Foto berhasil ditambahkan.");
+  });
+
+  $("adminGaleri").addEventListener("click", (e) => {
+    const id = e.target.dataset.hapusGaleri;
+    if (id && confirm("Hapus foto ini?")) {
+      jalankan(async () => {
+        await hapusGaleri(id);
+        await muatGaleri();
+      }, "Foto berhasil dihapus.");
+    }
+  });
+
+  /* ================= TAB ================= */
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      $(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+
+  if (session && session.role === "ADMIN") {
+    jalankan(() => Promise.all([muatKegiatan(), muatJadwal(), muatAnggota(), muatGaleri()]));
+  }
+</script>
+</body>
+</html>

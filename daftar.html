@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Keanggotaan | KBIHU Aisyiyah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="navbar">
+    <a href="index.html" class="brand"><span class="logo-circle">🕋</span> KBIHU Aisyiyah</a>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Balai</a>
+      <a href="jadwal.html">Jadwal Kegiatan</a>
+      <a href="kegiatan.html">Daftar Kegiatan</a>
+      <a href="benefit.html">Benefit</a>
+      <span id="navAkun" style="display:flex; gap:4px;"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title text-center">Pendaftaran Keanggotaan</h1>
+  <p class="page-subtitle text-center">Lengkapi data diri Anda untuk menjadi anggota KBIHU Aisyiyah.</p>
+
+  <div class="card form-card">
+    <div id="alertBox" class="alert"></div>
+
+    <form id="formDaftar" novalidate>
+      <div class="form-group">
+        <label for="nik">Nomor Porsi</label>
+        <input type="text" id="nik" maxlength="10" inputmode="numeric" placeholder="10 digit angka">
+        <div class="field-error" id="err-nik"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="namaLengkap">Nama Lengkap</label>
+        <input type="text" id="namaLengkap" placeholder="Sesuai KTP">
+        <div class="field-error" id="err-namaLengkap"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="nama@email.com">
+        <div class="field-error" id="err-email"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="noHp">Nomor HP / WhatsApp</label>
+        <input type="text" id="noHp" placeholder="08xxxxxxxxxx">
+        <div class="field-error" id="err-noHp"></div>
+      </div>
+
+      <button type="submit" class="btn btn-solid btn-block">Daftar</button>
+    </form>
+
+    <p class="text-center text-muted" style="margin-top:16px;">
+      Sudah punya akun? <a href="login.html">Masuk di sini</a>
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>KBIHU Aisyiyah</strong><br>
+      Jl. Melati No. 27, Kota Pekalongan<br>
+      WhatsApp: 0819-1501-7687
+    </div>
+    <div>
+      <a href="tentang.html">Tentang Kami</a> ·
+      <a href="jadwal.html">Jadwal</a> ·
+      <a href="daftar.html">Pendaftaran</a>
+    </div>
+  </div>
+</footer>
+
+<script src="frontend-html/assets/js/config.js"></script>
+<script src="frontend-html/assets/js/data.js"></script>
+<script src="frontend-html/assets/js/ui.js"></script>
+<script>
+  const form = document.getElementById("formDaftar");
+
+  function setFieldError(id, message) {
+    const el = document.getElementById(`err-${id}`);
+    if (message) {
+      el.textContent = message;
+      el.classList.add("show");
+    } else {
+      el.textContent = "";
+      el.classList.remove("show");
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nomorPorsi = document.getElementById("nik").value.trim();
+    const namaLengkap = document.getElementById("namaLengkap").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const noHp = document.getElementById("noHp").value.trim();
+
+    let valid = true;
+
+    if (!/^\d{10}$/.test(nomorPorsi)) {
+      setFieldError("nik", "Nomor porsi harus terdiri dari 10 digit angka.");
+      valid = false;
+    } else {
+      setFieldError("nik", "");
+    }
+
+    if (namaLengkap.length < 3) {
+      setFieldError("namaLengkap", "Nama lengkap wajib diisi (minimal 3 karakter).");
+      valid = false;
+    } else {
+      setFieldError("namaLengkap", "");
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFieldError("email", "Format email tidak valid.");
+      valid = false;
+    } else {
+      setFieldError("email", "");
+    }
+
+    if (noHp.replace(/\D/g, "").length < 9) {
+      setFieldError("noHp", "Nomor HP tidak valid.");
+      valid = false;
+    } else {
+      setFieldError("noHp", "");
+    }
+
+    if (!valid) return;
+
+    const nomorAdmin = 6281915017687;
+    const pesan = [
+      "Assalamu'alaikum, saya ingin mendaftar keanggotaan KBIHU Aisyiyah.",
+      "",
+      `Nomor Porsi: ${nomorPorsi}`,
+      `Nama: ${namaLengkap}`,
+      `Email: ${email}`,
+      `Nomor HP: ${noHp}`
+    ].join("\n");
+
+    window.location.href =
+      `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Pemeriksaan Kesehatan">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#93c5fd"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <rect y="460" width="800" height="140" fill="#e8dcc0" opacity="0.9"/>
+  <rect x="300" y="120" width="200" height="200" rx="20" fill="#fff"/><rect x="380" y="150" width="40" height="140" fill="#dc2626"/><rect x="330" y="200" width="140" height="40" fill="#dc2626"/>
+  <circle cx="250" cy="402" r="13" fill="#0f1e76"/><path d="M234 450 L238 418 Q250 410 262 418 L266 450 Z" fill="#0f1e76"/>
+  <circle cx="550" cy="402" r="13" fill="#ffffff"/><path d="M534 450 L538 418 Q550 410 562 418 L566 450 Z" fill="#ffffff"/>
+
+  <text x="400" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#0f1e76" text-anchor="middle" font-weight="600">Pemeriksaan Kesehatan</text>
+</svg>

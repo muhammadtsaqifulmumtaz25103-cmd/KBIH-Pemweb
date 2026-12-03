@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Balai | KBIHU Aisyiyah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="navbar">
+    <a href="index.html" class="brand"><span class="logo-circle"></span> KBIHU Aisyiyah</a>
+    <button class="nav-toggle" id="navToggle">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Balai</a>
+      <a href="jadwal.html">Jadwal Kegiatan</a>
+      <a href="kegiatan.html">Daftar Kegiatan</a>
+      <a href="benefit.html">Benefit</a>
+      <span id="navAkun" style="display:flex; gap:4px;"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title" id="namaBalai">Tentang Balai Pelatihan</h1>
+  <p class="page-subtitle">Sejarah, visi-misi, serta informasi kontak KBIHU Aisyiyah.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="sejarah">Sejarah</button>
+    <button class="tab-btn" data-tab="visimisi">Visi &amp; Misi</button>
+    <button class="tab-btn" data-tab="kontak">Kontak &amp; Lokasi</button>
+    <button class="tab-btn" data-tab="galeri">Galeri</button>
+  </div>
+
+  <div class="card">
+    <div class="tab-panel active" id="tab-sejarah">
+      <h3 class="mt-0">Sejarah</h3>
+      <p id="isiSejarah" class="text-muted"></p>
+    </div>
+
+    <div class="tab-panel" id="tab-visimisi">
+      <h3 class="mt-0">Visi</h3>
+      <p id="isiVisi" class="text-muted"></p>
+      <h3>Misi</h3>
+      <ul id="isiMisi" class="text-muted"></ul>
+    </div>
+
+    <div class="tab-panel" id="tab-kontak">
+      <h3 class="mt-0">Alamat</h3>
+      <p id="isiAlamat" class="text-muted"></p>
+      <h3>Kontak</h3>
+      <p id="isiKontak" class="text-muted"></p>
+      <h3>Jam Layanan</h3>
+      <p id="isiJam" class="text-muted"></p>
+    </div>
+
+    <div class="tab-panel" id="tab-galeri">
+      <h3 class="mt-0">Galeri Kegiatan</h3>
+      <div class="galeri-grid" id="isiGaleri"><p class="text-muted">Memuat galeri...</p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>KBIHU Aisyiyah</strong><br>
+      Jl. Melati No. 27, Kota Pekalongan<br>
+      WhatsApp: 0819-1501-7687
+    </div>
+    <div>
+      <a href="tentang.html">Tentang Kami</a> ·
+      <a href="jadwal.html">Jadwal</a> ·
+      <a href="daftar.html">Pendaftaran</a>
+    </div>
+  </div>
+</footer>
+
+<script src="frontend-html/assets/js/config.js"></script>
+<script src="frontend-html/assets/js/data.js"></script>
+<script src="frontend-html/assets/js/ui.js"></script>
+<script>
+  async function muatProfil() {
+    let profil = {};
+    try {
+      profil = await getProfil();
+    } catch (e) {
+      console.error(e);
+    }
+    document.getElementById("namaBalai").textContent = profil.namaBalai || "Tentang Balai Pelatihan";
+    document.getElementById("isiSejarah").textContent = profil.sejarah || "-";
+    document.getElementById("isiVisi").textContent = profil.visi || "-";
+    document.getElementById("isiAlamat").textContent = profil.alamat || "-";
+    document.getElementById("isiKontak").textContent = profil.kontak || "-";
+    document.getElementById("isiJam").textContent = profil.jamLayanan || "-";
+
+    const misiEl = document.getElementById("isiMisi");
+    misiEl.innerHTML = "";
+    (profil.misi || []).forEach((m) => {
+      const li = document.createElement("li");
+      li.textContent = m;
+      misiEl.appendChild(li);
+    });
+  }
+  muatProfil();
+
+  async function muatGaleri() {
+    const el = document.getElementById("isiGaleri");
+    try {
+      const list = await getGaleri();
+      el.innerHTML = list.length === 0
+        ? `<p class="text-muted">Belum ada foto.</p>`
+        : list.map((g) => `
+          <figure class="galeri-item">
+            <img src="${esc(g.urlGambar)}" alt="${esc(g.keterangan || "Foto kegiatan")}" loading="lazy">
+            <figcaption>${esc(g.keterangan || "")}</figcaption>
+          </figure>`).join("");
+    } catch (e) {
+      el.innerHTML = `<p class="text-muted">Gagal memuat galeri: ${esc(e.message)}</p>`;
+    }
+  }
+  muatGaleri();
+
+  // Tab switcher
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+</script>
+</body>
+</html>

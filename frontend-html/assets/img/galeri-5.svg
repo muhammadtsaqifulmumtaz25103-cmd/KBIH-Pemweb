@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Simulasi Wukuf">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <rect y="460" width="800" height="140" fill="#e8dcc0" opacity="0.9"/>
+  <path d="M80 460 L190.0 328.0 L300 460 Z" fill="#fff" opacity="0.95"/>
+  <path d="M320 460 L410.0 352.0 L500 460 Z" fill="#fff" opacity="0.95"/>
+  <path d="M540 460 L640.0 340.0 L740 460 Z" fill="#fff" opacity="0.95"/>
+  <circle cx="660" cy="120" r="50" fill="#fff7cc"/>
+  <circle cx="300" cy="422" r="13" fill="#0f1e76"/><path d="M284 470 L288 438 Q300 430 312 438 L316 470 Z" fill="#0f1e76"/>
+  <circle cx="520" cy="422" r="13" fill="#0f1e76"/><path d="M504 470 L508 438 Q520 430 532 438 L536 470 Z" fill="#0f1e76"/>
+
+  <text x="400" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#0f1e76" text-anchor="middle" font-weight="600">Simulasi Wukuf</text>
+</svg>

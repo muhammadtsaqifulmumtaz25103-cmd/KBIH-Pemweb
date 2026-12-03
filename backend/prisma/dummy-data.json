@@ -1,0 +1,452 @@
+{
+  "profil": {
+    "namaBalai": "KBIHU Aisyiyah",
+    "sejarah": "KBIHU Aisyiyah (Kelompok Bimbingan Ibadah Haji dan Umrah) didirikan pada tahun 2005 oleh Pimpinan Daerah Aisyiyah sebagai wujud kepedulian terhadap calon jemaah haji di daerah. Berawal dari pengajian manasik sederhana dengan 45 jemaah di serambi masjid, KBIHU Aisyiyah memperoleh izin operasional resmi dari Kementerian Agama pada tahun 2008. Sejak itu, KBIHU Aisyiyah terus berkembang dengan membangun miniatur Ka'bah, area simulasi sa'i, serta ruang kelas manasik. Hingga tahun 2026, KBIHU Aisyiyah telah membimbing lebih dari 4.800 jemaah haji dan 2.300 jemaah umrah, dengan didampingi 25 pembimbing bersertifikat.",
+    "visi": "Menjadi kelompok bimbingan ibadah haji dan umrah yang amanah, profesional, dan berkemajuan dalam mewujudkan jemaah yang mandiri, sehat, dan mabrur.",
+    "misi": [
+      "Menyelenggarakan bimbingan manasik haji dan umrah yang sesuai tuntunan Al-Qur'an dan Sunnah.",
+      "Memberikan pelayanan yang ramah, tertib, dan transparan kepada seluruh jemaah.",
+      "Membina kesehatan fisik dan kesiapan mental jemaah sebelum keberangkatan.",
+      "Mendampingi jemaah sebelum, selama, dan sesudah pelaksanaan ibadah di Tanah Suci.",
+      "Membangun jejaring alumni untuk menjaga kemabruran dan kepedulian sosial."
+    ],
+    "alamat": "Jl. Melati No. 27, Kel. Sukamaju, Kec. Kota Baru, Kota Pekalongan, Jawa Tengah 51111",
+    "kontak": "Telp. (0285) 421-777 · WhatsApp 0819-1501-7687 · info@kbihu-aisyiyah.or.id",
+    "jamLayanan": "Senin–Jumat 08.00–15.00 WIB · Sabtu 08.00–12.00 WIB"
+  },
+  "kegiatan": [
+    {
+      "id": "keg-01",
+      "nama": "Pengantar Fikih Haji",
+      "kategori": "Teori",
+      "deskripsi": "Pengertian, syarat, rukun, wajib, dan sunnah haji beserta dalil-dalilnya."
+    },
+    {
+      "id": "keg-02",
+      "nama": "Tata Cara Ihram & Miqat",
+      "kategori": "Teori",
+      "deskripsi": "Niat ihram, batas miqat, larangan ihram, dan konsekuensi dam."
+    },
+    {
+      "id": "keg-03",
+      "nama": "Manasik Umrah Lengkap",
+      "kategori": "Teori",
+      "deskripsi": "Urutan ibadah umrah dari miqat hingga tahallul."
+    },
+    {
+      "id": "keg-04",
+      "nama": "Praktik Tawaf",
+      "kategori": "Praktik",
+      "deskripsi": "Simulasi tawaf tujuh putaran di miniatur Ka'bah lengkap dengan doa-doanya."
+    },
+    {
+      "id": "keg-05",
+      "nama": "Praktik Sa'i Shafa–Marwah",
+      "kategori": "Praktik",
+      "deskripsi": "Simulasi sa'i tujuh kali perjalanan di area replika bukit Shafa dan Marwah."
+    },
+    {
+      "id": "keg-06",
+      "nama": "Simulasi Wukuf di Arafah",
+      "kategori": "Praktik",
+      "deskripsi": "Gladi wukuf di tenda simulasi, dzikir, dan doa di hari Arafah."
+    },
+    {
+      "id": "keg-07",
+      "nama": "Praktik Mabit & Lempar Jumrah",
+      "kategori": "Praktik",
+      "deskripsi": "Simulasi mabit di Muzdalifah dan Mina serta lempar jumrah Ula, Wustha, dan Aqabah."
+    },
+    {
+      "id": "keg-08",
+      "nama": "Ceramah Kesehatan Jemaah",
+      "kategori": "Ceramah",
+      "deskripsi": "Menjaga stamina, pola makan, dan pencegahan heatstroke bersama dokter puskesmas haji."
+    },
+    {
+      "id": "keg-09",
+      "nama": "Adab & Akhlak di Tanah Suci",
+      "kategori": "Ceramah",
+      "deskripsi": "Etika bergaul dengan jemaah dari berbagai negara dan menjaga kesabaran."
+    },
+    {
+      "id": "keg-10",
+      "nama": "Simulasi Keberangkatan & Imigrasi",
+      "kategori": "Praktik",
+      "deskripsi": "Alur embarkasi, pemeriksaan dokumen, bagasi, hingga kedatangan di Jeddah/Madinah."
+    },
+    {
+      "id": "keg-11",
+      "nama": "Ziarah Madinah & Arbain",
+      "kategori": "Ceramah",
+      "deskripsi": "Sejarah Masjid Nabawi, Raudhah, makam Baqi', dan tata tertib ziarah."
+    }
+  ],
+  "jadwal": [
+    {
+      "id": "jdw-01",
+      "tanggalMulai": "2026-09-12",
+      "tanggalSelesai": "2026-09-14",
+      "lokasi": "Aula Utama KBIHU Aisyiyah",
+      "kuota": 40,
+      "kuotaTerisi": 40,
+      "kegiatanIds": [
+        "keg-01",
+        "keg-02",
+        "keg-08"
+      ],
+      "status": "Selesai"
+    },
+    {
+      "id": "jdw-02",
+      "tanggalMulai": "2026-11-07",
+      "tanggalSelesai": "2026-11-09",
+      "lokasi": "Masjid At-Taqwa, Kota Pekalongan",
+      "kuota": 50,
+      "kuotaTerisi": 47,
+      "kegiatanIds": [
+        "keg-03",
+        "keg-04",
+        "keg-05"
+      ],
+      "status": "Selesai"
+    },
+    {
+      "id": "jdw-03",
+      "tanggalMulai": "2027-01-16",
+      "tanggalSelesai": "2027-01-18",
+      "lokasi": "Aula Utama KBIHU Aisyiyah",
+      "kuota": 40,
+      "kuotaTerisi": 31,
+      "kegiatanIds": [
+        "keg-01",
+        "keg-02",
+        "keg-04",
+        "keg-09"
+      ],
+      "status": "Dijadwalkan"
+    },
+    {
+      "id": "jdw-04",
+      "tanggalMulai": "2027-02-20",
+      "tanggalSelesai": "2027-02-22",
+      "lokasi": "Gedung Dakwah Aisyiyah",
+      "kuota": 35,
+      "kuotaTerisi": 35,
+      "kegiatanIds": [
+        "keg-05",
+        "keg-06",
+        "keg-07"
+      ],
+      "status": "Dijadwalkan"
+    },
+    {
+      "id": "jdw-05",
+      "tanggalMulai": "2027-03-27",
+      "tanggalSelesai": "2027-03-29",
+      "lokasi": "Lapangan Simulasi KBIHU Aisyiyah",
+      "kuota": 60,
+      "kuotaTerisi": 18,
+      "kegiatanIds": [
+        "keg-04",
+        "keg-05",
+        "keg-06",
+        "keg-07"
+      ],
+      "status": "Dijadwalkan"
+    },
+    {
+      "id": "jdw-06",
+      "tanggalMulai": "2027-04-24",
+      "tanggalSelesai": "2027-04-25",
+      "lokasi": "Asrama Haji Embarkasi (kunjungan)",
+      "kuota": 45,
+      "kuotaTerisi": 6,
+      "kegiatanIds": [
+        "keg-08",
+        "keg-10",
+        "keg-11"
+      ],
+      "status": "Dijadwalkan"
+    }
+  ],
+  "benefit": [
+    {
+      "id": "ben-01",
+      "judul": "Sertifikat Manasik",
+      "deskripsi": "Sertifikat resmi bagi peserta yang mengikuti minimal 80% sesi bimbingan."
+    },
+    {
+      "id": "ben-02",
+      "judul": "Pembimbing Bersertifikat",
+      "deskripsi": "Dibimbing ustadz/ustadzah bersertifikat pembimbing manasik dari Kemenag."
+    },
+    {
+      "id": "ben-03",
+      "judul": "Fasilitas Simulasi Lengkap",
+      "deskripsi": "Miniatur Ka'bah, replika Shafa–Marwah, tenda Arafah, dan area jumrah."
+    },
+    {
+      "id": "ben-04",
+      "judul": "Pendampingan di Tanah Suci",
+      "deskripsi": "Pembimbing ikut mendampingi jemaah selama di Makkah dan Madinah."
+    },
+    {
+      "id": "ben-05",
+      "judul": "Pemeriksaan Kesehatan",
+      "deskripsi": "Cek kesehatan berkala dan konsultasi gratis bersama tim medis mitra."
+    },
+    {
+      "id": "ben-06",
+      "judul": "Buku Panduan & Perlengkapan",
+      "deskripsi": "Buku saku manasik, kain ihram/mukena, tas, dan ID card jemaah."
+    },
+    {
+      "id": "ben-07",
+      "judul": "Grup Komunikasi Jemaah",
+      "deskripsi": "Grup WhatsApp per kloter untuk informasi cepat sebelum dan selama keberangkatan."
+    },
+    {
+      "id": "ben-08",
+      "judul": "Pembinaan Alumni",
+      "deskripsi": "Pengajian rutin bulanan alumni untuk menjaga kemabruran."
+    }
+  ],
+  "anggota": [
+    {
+      "id": "ang-admin",
+      "nik": "0000000000",
+      "namaLengkap": "Administrator Balai",
+      "email": "admin@balaihaji.go.id",
+      "noHp": "081200000000",
+      "password": "Admin123!",
+      "role": "ADMIN",
+      "status": "Aktif",
+      "tanggalDaftar": "2025-01-02T08:00:00.000Z"
+    },
+    {
+      "id": "ang-demo",
+      "nik": "1111111111",
+      "namaLengkap": "Anggota Demo",
+      "email": "anggota@balaihaji.go.id",
+      "noHp": "081211111111",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Aktif",
+      "tanggalDaftar": "2025-01-02T08:00:00.000Z"
+    },
+    {
+      "id": "ang-03",
+      "nik": "3326010101",
+      "namaLengkap": "Siti Aminah",
+      "email": "siti.aminah@contoh.id",
+      "noHp": "081325110201",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Aktif",
+      "tanggalDaftar": "2026-03-14T08:00:00.000Z"
+    },
+    {
+      "id": "ang-04",
+      "nik": "3326010102",
+      "namaLengkap": "Ahmad Fauzi",
+      "email": "ahmad.fauzi@contoh.id",
+      "noHp": "081325110202",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Aktif",
+      "tanggalDaftar": "2026-04-02T08:00:00.000Z"
+    },
+    {
+      "id": "ang-05",
+      "nik": "3326010103",
+      "namaLengkap": "Nur Hidayah",
+      "email": "nur.hidayah@contoh.id",
+      "noHp": "085640110203",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Aktif",
+      "tanggalDaftar": "2026-05-21T08:00:00.000Z"
+    },
+    {
+      "id": "ang-06",
+      "nik": "3326010104",
+      "namaLengkap": "Muhammad Rizki",
+      "email": "m.rizki@contoh.id",
+      "noHp": "085640110204",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Menunggu Verifikasi",
+      "tanggalDaftar": "2026-11-28T08:00:00.000Z"
+    },
+    {
+      "id": "ang-07",
+      "nik": "3326010105",
+      "namaLengkap": "Fatimah Azzahra",
+      "email": "fatimah.az@contoh.id",
+      "noHp": "087731110205",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Aktif",
+      "tanggalDaftar": "2026-06-10T08:00:00.000Z"
+    },
+    {
+      "id": "ang-08",
+      "nik": "3326010106",
+      "namaLengkap": "Hasan Basri",
+      "email": "hasan.basri@contoh.id",
+      "noHp": "087731110206",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Nonaktif",
+      "tanggalDaftar": "2025-08-19T08:00:00.000Z"
+    },
+    {
+      "id": "ang-09",
+      "nik": "3326010107",
+      "namaLengkap": "Khadijah Rahmawati",
+      "email": "khadijah.r@contoh.id",
+      "noHp": "081390110207",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Menunggu Verifikasi",
+      "tanggalDaftar": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "ang-10",
+      "nik": "3326010108",
+      "namaLengkap": "Abdul Rahman",
+      "email": "abdul.rahman@contoh.id",
+      "noHp": "081390110208",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Ditolak",
+      "tanggalDaftar": "2026-10-05T08:00:00.000Z"
+    },
+    {
+      "id": "ang-11",
+      "nik": "3326010109",
+      "namaLengkap": "Umi Kulsum",
+      "email": "umi.kulsum@contoh.id",
+      "noHp": "082225110209",
+      "password": "Anggota123!",
+      "role": "ANGGOTA",
+      "status": "Aktif",
+      "tanggalDaftar": "2026-02-27T08:00:00.000Z"
+    }
+  ],
+  "pendaftaran": [
+    {
+      "id": "daf-01",
+      "anggotaId": "ang-demo",
+      "jadwalId": "jdw-02",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-10-20T09:00:00.000Z"
+    },
+    {
+      "id": "daf-02",
+      "anggotaId": "ang-demo",
+      "jadwalId": "jdw-03",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-11-30T09:00:00.000Z"
+    },
+    {
+      "id": "daf-03",
+      "anggotaId": "ang-03",
+      "jadwalId": "jdw-01",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-08-25T09:00:00.000Z"
+    },
+    {
+      "id": "daf-04",
+      "anggotaId": "ang-03",
+      "jadwalId": "jdw-03",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-11-15T09:00:00.000Z"
+    },
+    {
+      "id": "daf-05",
+      "anggotaId": "ang-04",
+      "jadwalId": "jdw-02",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-10-11T09:00:00.000Z"
+    },
+    {
+      "id": "daf-06",
+      "anggotaId": "ang-04",
+      "jadwalId": "jdw-04",
+      "status": "Menunggu Pembayaran",
+      "tanggalDaftar": "2026-12-02T09:00:00.000Z"
+    },
+    {
+      "id": "daf-07",
+      "anggotaId": "ang-05",
+      "jadwalId": "jdw-03",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-11-18T09:00:00.000Z"
+    },
+    {
+      "id": "daf-08",
+      "anggotaId": "ang-07",
+      "jadwalId": "jdw-05",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "daf-09",
+      "anggotaId": "ang-11",
+      "jadwalId": "jdw-01",
+      "status": "Terkonfirmasi",
+      "tanggalDaftar": "2026-08-30T09:00:00.000Z"
+    },
+    {
+      "id": "daf-10",
+      "anggotaId": "ang-11",
+      "jadwalId": "jdw-06",
+      "status": "Menunggu Pembayaran",
+      "tanggalDaftar": "2026-12-03T09:00:00.000Z"
+    }
+  ],
+  "galeri": [
+    {
+      "id": "gal-1",
+      "urlGambar": "frontend-html/assets/img/galeri-1.svg",
+      "keterangan": "Praktik tawaf di miniatur Ka'bah"
+    },
+    {
+      "id": "gal-2",
+      "urlGambar": "frontend-html/assets/img/galeri-2.svg",
+      "keterangan": "Kelas teori fikih haji"
+    },
+    {
+      "id": "gal-3",
+      "urlGambar": "frontend-html/assets/img/galeri-3.svg",
+      "keterangan": "Simulasi lempar jumrah"
+    },
+    {
+      "id": "gal-4",
+      "urlGambar": "frontend-html/assets/img/galeri-4.svg",
+      "keterangan": "Simulasi keberangkatan & imigrasi"
+    },
+    {
+      "id": "gal-5",
+      "urlGambar": "frontend-html/assets/img/galeri-5.svg",
+      "keterangan": "Simulasi wukuf di tenda Arafah"
+    },
+    {
+      "id": "gal-6",
+      "urlGambar": "frontend-html/assets/img/galeri-6.svg",
+      "keterangan": "Praktik sa'i Shafa–Marwah"
+    },
+    {
+      "id": "gal-7",
+      "urlGambar": "frontend-html/assets/img/galeri-7.svg",
+      "keterangan": "Pemeriksaan kesehatan jemaah"
+    },
+    {
+      "id": "gal-8",
+      "urlGambar": "frontend-html/assets/img/galeri-8.svg",
+      "keterangan": "Pengajian rutin alumni"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Pengajian Alumni">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <rect y="460" width="800" height="140" fill="#e8dcc0" opacity="0.9"/>
+  <path d="M300 200 Q400 80 500 200 Z" fill="#fff"/><rect x="300" y="200" width="200" height="120" fill="#fff"/><rect x="380" y="250" width="40" height="70" fill="#14532d"/>
+  <rect x="510" y="140" width="16" height="180" fill="#fff"/><circle cx="518" cy="132" r="10" fill="#fff"/>
+  <circle cx="160" cy="412" r="13" fill="#0f1e76"/><path d="M144 460 L148 428 Q160 420 172 428 L176 460 Z" fill="#0f1e76"/>
+  <circle cx="220" cy="412" r="13" fill="#0f1e76"/><path d="M204 460 L208 428 Q220 420 232 428 L236 460 Z" fill="#0f1e76"/>
+  <circle cx="580" cy="412" r="13" fill="#0f1e76"/><path d="M564 460 L568 428 Q580 420 592 428 L596 460 Z" fill="#0f1e76"/>
+  <circle cx="640" cy="412" r="13" fill="#0f1e76"/><path d="M624 460 L628 428 Q640 420 652 428 L656 460 Z" fill="#0f1e76"/>
+
+  <text x="400" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#0f1e76" text-anchor="middle" font-weight="600">Pengajian Alumni</text>
+</svg>
